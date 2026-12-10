@@ -44,6 +44,9 @@ Use the following credentials the first time you authenticate using the AWS impl
 * Password: **P@ssword1**
 
 ## Deployment
+
+For a private Windows EC2 migration baseline with IIS and local SQL Server Express, see the [CloudFormation deployment guide](deploy/classic/README.md) and [editable draw.io architecture diagram](deploy/classic/bookstore-architecture.drawio).
+
 Bob's Used Books Classic includes a CDK stack called **BobsUsedBooksClassicECS** that automatically containerizes the application and deploys it to Amazon ECS on Fargate. You need to have Docker Desktop configured to use Windows containers before deploying the CDK stack. To deploy the application, open a terminal window and execute the following command:
 ```
 cdk deploy BobsUsedBooksClassicECS
@@ -56,4 +59,4 @@ When you have completed working with the sample applications we recommend deleti
 
 * Navigate to the CloudFormation dashboard in the AWS Management Console and delete all **BobsUsedBooksClassic** stacks, or
 
-* In a terminal window navigate to the solution folder and run the command `cdk destroy BobsUsedBooksClassic*`. 
+* In a terminal window navigate to the solution folder and run the command `cdk destroy BobsUsedBooksClassic*`.
