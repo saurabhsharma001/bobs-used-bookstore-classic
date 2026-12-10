@@ -1,6 +1,6 @@
 # Classic bookstore on private Windows EC2
 
-This stack creates a dedicated VPC, a private Windows Server 2022 EC2 instance, encrypted gp3 storage, a NAT gateway for HTTPS egress, and a Systems Manager association that installs IIS and local SQL Server 2022 Express. It publishes the sample revision pinned in `install.ps1` and seeds `BookStoreClassic` from that revision. The same VPC uses one Availability Zone for this disposable migration baseline. The host has no public IP and its security group has zero inbound rules. TCP 443 egress is open to all IPv4 destinations for Systems Manager, Microsoft installers, the upstream archive, and NuGet. SQL Server uses local shared memory and Windows authentication. The installer applies and verifies SQL Server security update KB5136059 when the installed build is older. The IIS app pool gets database read/write permissions and no database administration permissions.
+This stack creates a dedicated VPC, a private Windows Server 2022 EC2 instance, encrypted gp3 storage, a NAT gateway for HTTPS egress, and a Systems Manager association that installs IIS and local SQL Server 2022 Express. It publishes the pinned source revision selected in the stack and seeds `BookStoreClassic` from that revision. The same VPC uses one Availability Zone for this disposable migration baseline. The host has no public IP and its security group has zero inbound rules. TCP 443 egress is open to all IPv4 destinations for Systems Manager, Microsoft installers, the source archive, and NuGet. SQL Server uses local shared memory and Windows authentication. The installer applies and verifies SQL Server security update KB5136059 when the installed build is older. The IIS app pool gets database read/write permissions and no database administration permissions.
 
 Open [bookstore-architecture.drawio](bookstore-architecture.drawio) in draw.io to view or edit the network layout and Session Manager access path.
 
@@ -8,13 +8,21 @@ Open [bookstore-architecture.drawio](bookstore-architecture.drawio) in draw.io t
 
 For a one-file deployment, upload `bookstore-classic.yaml` in the CloudFormation console in the destination account. Choose a Region, enter a stack name, set `InstallMicrosoftIntermediate` to `true` if you approve the checksum-pinned Microsoft certificate import, and acknowledge IAM resource creation. The stack provisions its own VPC and runs the installer and smoke checks automatically. Use the stack's `AssociationId` output to check the installation result and `InstanceId` to connect.
 
-Use AWS CLI v2, Python 3, and an AWS CLI profile with temporary credentials for the destination account. The deployer needs permission to create the stack's EC2, VPC, IAM and Systems Manager resources. Inventory existing or connected network ranges before reserving `10.172.0.0/24`. The application expects the exact database and sample data in the original Classic repo. If you want to deploy a different upstream revision, change the pinned commit in `install.ps1` and verify the schema and smoke checks against that revision.
+Use AWS CLI v2, Python 3, and an AWS CLI profile with temporary credentials for the destination account. The deployer needs permission to create the stack's EC2, VPC, IAM and Systems Manager resources. Inventory existing or connected network ranges before reserving `10.172.0.0/24`.
 
 ```bash
 ./deploy/classic/deploy.sh <profile> <account-id> <region> [stack-name]
 ```
 
-The template defaults to the original Classic baseline. To deploy the stored-procedure version, set `SourceRepository` and `SourceCommit` to a public GitHub repository and the full commit SHA containing these changes. With the CLI helper, supply `BOOKSTORE_SOURCE_REPOSITORY` and `BOOKSTORE_SOURCE_COMMIT` together. The installer applies `db-scripts/bookstore-procedures.sql` when present in the selected source, grants the app the procedure role, and keeps the existing database and its data.
+The template defaults to the original Classic baseline. To deploy the [stored-procedure version](../../README.md#database-procedures), set `SourceRepository` to the public GitHub repository in `OWNER/REPOSITORY` format and `SourceCommit` to the full SHA of the desired revision. With the CLI helper, supply `BOOKSTORE_SOURCE_REPOSITORY` and `BOOKSTORE_SOURCE_COMMIT` together.
+
+```bash
+BOOKSTORE_SOURCE_REPOSITORY='OWNER/REPOSITORY' \
+BOOKSTORE_SOURCE_COMMIT='1f3655455c13af325b81fd4daae2640ddd23310f' \
+./deploy/classic/deploy.sh <profile> <account-id> <region> [stack-name]
+```
+
+The installer applies `db-scripts/bookstore-procedures.sql` when present in the selected source and grants the app the procedure role. A reinstall on the same instance preserves its database and data.
 
 For a local source snapshot already staged on the Windows host, an administrator can run `install.ps1 -SourcePath <absolute-source-directory>`. The standalone script has no embedded smoke checks. The CloudFormation version runs the smoke checks automatically.
 
