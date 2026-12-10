@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Schema Migration Assessment Report</title><style>
+:root{--sq:#232f3e;--ink:#16191f;--mute:#5f6b7a;--line:#d5dbdb;--accent:#0972d3;
+ --warn:#8d6605;--fail:#d13212;--benign:#5f6b7a;
+ --warnbg:#fffbe6;--failbg:#fdf3f1}
+*{box-sizing:border-box}
+body{font-family:"Amazon Ember",Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.55;
+ margin:0 auto;max-width:1080px;padding:24px 20px 80px}
+h1{font-size:28px;margin:0 0 4px;color:var(--sq)}
+h2{font-size:21px;color:var(--sq);margin:36px 0 10px;padding-bottom:6px;
+ border-bottom:2px solid var(--line)}
+h3{font-size:16.5px;color:var(--sq);margin:26px 0 8px}
+h4{font-size:14px;color:var(--sq);margin:18px 0 6px}
+p{margin:9px 0}
+a{color:var(--accent)}
+ul,ol{margin:9px 0;padding-left:24px}
+li{margin:4px 0}
+code{background:#f1f3f3;padding:1px 5px;border-radius:3px;font-size:12.5px;
+ font-family:ui-monospace,Menlo,Consolas,monospace}
+pre{background:#f7f8f8;border:1px solid var(--line);border-left:3px solid var(--sq);
+ border-radius:4px;padding:12px 14px;overflow-x:auto;font-size:12.5px;line-height:1.5}
+pre code{background:none;padding:0}
+blockquote{margin:10px 0;padding:9px 14px;border-left:3px solid var(--accent);
+ background:#f5f9fc;color:#31465f}
+blockquote p{margin:4px 0}
+blockquote table{margin:6px 0}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.sub{color:var(--mute);font-size:13px;margin:0 0 18px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+caption{caption-side:top;text-align:left;font-weight:600;color:var(--sq);padding:0 0 6px}
+th{background:var(--sq);color:#fff;text-align:left;font-weight:600;padding:8px 10px;
+ border:1px solid var(--sq)}
+td{border:1px solid var(--line);padding:7px 10px;vertical-align:top}
+tbody tr:nth-child(even){background:#fafbfc}
+tfoot td{background:#f1f3f3;font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.metric{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.metric a{text-decoration:none;border-bottom:1px dashed currentColor;font-weight:600}
+.metric a:hover{background:#eef6fd}
+.v-warn a{color:var(--warn)}.v-fail a{color:var(--fail)}
+.v-zero{color:var(--mute)}
+.cards{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0 6px}
+.card{flex:1 1 200px;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+ background:#fafbfc}
+.card .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--mute)}
+.card .v{font-size:25px;font-weight:700;color:var(--sq);font-variant-numeric:tabular-nums}
+.card .n{font-size:11.5px;color:var(--mute)}
+.grade{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700;
+ background:var(--warnbg);color:var(--warn);border:1px solid #e0c766}
+nav.toc{border:1px solid var(--line);border-radius:8px;padding:12px 18px;background:#fafbfc;
+ margin:18px 0}
+nav.toc ul{margin:6px 0 0;padding-left:0;font-size:13px;list-style:none}
+nav.toc li{margin:4px 0}
+details{border:1px solid var(--line);border-radius:6px;margin:10px 0}
+summary{cursor:pointer;padding:9px 12px;font-weight:600;font-size:13.5px;color:var(--sq)}
+summary:hover{background:#f1f6fb}
+details .body{padding:2px 12px 12px}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:10px;
+ margin-left:6px}
+.p-warn{background:var(--warnbg);color:var(--warn)}
+.p-fail{background:var(--failbg);color:var(--fail)}
+.p-benign{background:#f1f3f3;color:var(--benign)}
+.p-scope{background:#f1f3f3;color:var(--benign)}
+.back{font-size:11.5px;font-weight:400;margin-left:8px}
+.obj{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all}
+.msg{font-size:12.5px;color:#31465f}
+:target{scroll-margin-top:14px}
+:target>summary,h2:target,h3:target,h4:target{background:#fff4d6;border-radius:4px}
+@media print{details{border:0}details>.body{display:block!important}summary{display:none}}
+</style></head>
+<body id="report-top">
+<section data-source="json">
+<h1>Schema Migration Assessment Report</h1>
+<p class="sub">MSSQL → PostgreSQL · 0.3b12 · 20261210_212616</p>
+<div class="cards">
+<div class="card"><div class="k">Storage objects</div><div class="v">100.0%</div><div class="n">Tables, Indexes</div></div>
+<div class="card"><div class="k">Code objects</div><div class="v">100.0%</div><div class="n">View, Procedures, Function, Triggers</div></div>
+</div>
+</section>
+<nav class="toc"><strong>On this page</strong><ul>
+<li><a href="#executive-summary">🏆 Executive Summary</a></li>
+<li><a href="#migration-overview">Migration Overview</a></li>
+<li><a href="#what-we-are-warning-on">What We Are Warning On</a></li>
+<li><a href="#routine-assessment-by-severity">Routine Assessment by Severity</a></li>
+<li><a href="#errors-when-the-objects-operate">Errors When the Objects Operate</a></li>
+<li><a href="#issue-clusters">Issue Clusters</a></li>
+<li><a href="#what-needs-immediate-attention">🔍 What Needs Immediate Attention</a></li>
+<li><a href="#additional-observations">📋 Additional Observations</a></li>
+<li><a href="#what-we-could-not-verify">🔒 What We Could Not Verify</a></li>
+<li><a href="#recommended-action-plan">✅ Recommended Action Plan</a></li>
+<li><a href="#scoring-methodology">📐 Scoring Methodology</a></li>
+<li><a href="#application-impact-table-valued-parameter-signature-change">Impact: Table-Valued Parameter Signature Change</a></li>
+<li><a href="#items-that-are-not-in-the-scores">Items that are not in the scores</a></li>
+</ul></nav>
+<h2 id="executive-summary">🏆 Executive Summary</h2>
+<h3 id="migration-scores">Migration Scores</h3>
+<blockquote><p>📊 <strong>Database Storage Objects Validation Score: 100.0%</strong> · 📊 <strong>Database Code Objects Validation Score: 100.0%</strong> — 🟢 READY FOR PRODUCTION</p>
+<p>Production readiness is based on issue severity (see <a href="#issue-clusters">Issue Clusters</a>): 🔴 = critical issues found, 🟡 = high-severity issues found, 🟢 = no critical or high-severity issues.</p></blockquote>
+<p><strong>Database Storage Objects</strong> include tables and indexes. Constraint checks (primary keys, foreign keys, unique, check constraints) are reported separately in the Migration Overview table and are not rolled into the storage score. <strong>Database Code Objects</strong> include views, stored procedures, functions, and triggers.</p>
+<p>All source objects were loaded successfully. No critical or high-severity issues were found. All 11 tables, 109 columns, 17 indexes, 17 foreign keys and 5 stored procedures of the <code>bob-book-store</code> database are present in the PostgreSQL schema <code>bob_book_store_dbo</code> with matching structure. The SQL Server rowversion columns are emulated with a shared sequence and 9 update triggers. The main risks are: (1) some lookups and sort-option matches in two stored procedures became case-sensitive, where SQL Server compared case-insensitively; (2) application callers must change how they call the procedures, because result sets now come back through cursors, the table-valued parameter is now an array, and the rowversion token is now a number; and (3) the unique index on <code>customer.sub</code> now accepts more than one NULL.</p>
+<h3 id="migration-overview">Migration Overview</h3>
+<blockquote><p><strong>Note:</strong> The counts of tables, procedures, functions, views, and all objects is based on what could be loaded from the schema provided. In case there is discrepancy in expected vs observed counts, then that means there are issues with the schema file and those objects could not be loaded.</p></blockquote>
+<table>
+<thead><tr>
+<th scope="col">Category</th>
+<th scope="col" style="text-align:center">Total (MS SQL)</th>
+<th scope="col" style="text-align:center">Total (PG)</th>
+<th scope="col" style="text-align:center">Loaded Source (MS SQL)</th>
+<th scope="col" style="text-align:center">Loaded Target (PG)</th>
+<th scope="col" style="text-align:center">Missing</th>
+<th scope="col" style="text-align:center">Extra</th>
+<th scope="col" style="text-align:center">Coverage</th>
+<th scope="col" style="text-align:right">Checks</th>
+<th scope="col">🟢 Pass (of loaded DB objects)</th>
+<th scope="col">🟡 Warn (of loaded DB objects)</th>
+<th scope="col">🔴 Fail (of loaded DB objects)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Overall</strong></td>
+<td style="text-align:center"><strong>16</strong></td>
+<td style="text-align:center"><strong>16</strong></td>
+<td style="text-align:center"><strong>16</strong></td>
+<td style="text-align:center"><strong>16</strong></td>
+<td style="text-align:center"><strong>0</strong></td>
+<td style="text-align:center"><strong>0</strong></td>
+<td style="text-align:center"><strong>100.0%</strong></td>
+<td style="text-align:right"></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tables</td>
+<td style="text-align:center">11</td>
+<td style="text-align:center">11</td>
+<td style="text-align:center">11</td>
+<td style="text-align:center">11</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">100.0%</td>
+<td style="text-align:right">11</td>
+<td>100.0%</td>
+<td><span class="v-zero">0.0%</span></td>
+<td><span class="v-zero">0.0%</span></td>
+</tr>
+<tr>
+<td>Columns</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:right">109</td>
+<td>100.0%</td>
+<td><span class="v-zero">0.0%</span></td>
+<td><span class="v-zero">0.0%</span></td>
+</tr>
+<tr>
+<td>Constraints</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:right">104</td>
+<td>99.0%</td>
+<td><span class="v-warn"><a href="#ap-benign-constraints" title="1 warn check(s)">1.0%</a></span></td>
+<td><span class="v-zero">0.0%</span></td>
+</tr>
+<tr>
+<td>Indexes</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:right">17</td>
+<td>100.0%</td>
+<td><span class="v-zero">0.0%</span></td>
+<td><span class="v-zero">0.0%</span></td>
+</tr>
+<tr>
+<td>Triggers</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">0.0%</td>
+<td style="text-align:right">9</td>
+<td>100.0%</td>
+<td><span class="v-zero">0.0%</span></td>
+<td><span class="v-zero">0.0%</span></td>
+</tr>
+<tr>
+<td>Type Mappings</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:right">109</td>
+<td>100.0%</td>
+<td><span class="v-zero">0.0%</span></td>
+<td><span class="v-zero">0.0%</span></td>
+</tr>
+<tr>
+<td>Procedures</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">100.0%</td>
+<td style="text-align:right">6</td>
+<td>100.0%</td>
+<td><span class="v-zero">0.0%</span></td>
+<td><span class="v-zero">0.0%</span></td>
+</tr>
+</tbody></table>
+<section data-source="json">
+<h3 id="what-we-are-warning-on">What We Are Warning On</h3>
+<table><caption>Warning composition by category</caption><thead><tr>
+<th scope="col">Category</th><th scope="col">Warnings</th><th scope="col">Needs review</th><th scope="col">Expected PG extra</th><th scope="col">Share needing review</th><th scope="col">Most common reason</th></tr></thead><tbody>
+<tr><td>Constraints</td><td class="num">1</td><td class="metric v-warn"><span class="v-zero">0</span></td><td class="metric"><a href="#ap-benign-constraints" style="color:var(--benign)">1</a></td><td class="num">0%</td><td class="msg">—</td></tr>
+</tbody><tfoot><tr><td>Total</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0%</td><td></td></tr></tfoot></table>
+<h3 id="routine-assessment-by-severity">Routine Assessment by Severity</h3>
+<table><caption>Conversion quality × severity (procedures + functions)</caption>
+<thead><tr><th scope="col">Conversion quality</th><th scope="col">🟠 High severity</th><th scope="col">🟡 Medium severity</th><th scope="col">🟢 Low severity</th><th scope="col">Total</th></tr></thead><tbody>
+<tr><td>complete</td><td class="metric v-zero">0</td><td class="metric v-zero">0</td><td class="metric v-warn"><a href="#ap-sev-complete-low">5</a></td><td class="num">5</td></tr>
+</tbody><tfoot><tr><td>Total</td><td class="num" colspan="3"></td><td class="num">5</td></tr></tfoot></table>
+<details id="ap-sev-complete-low"><summary>🟢 complete · low severity<span class="pill p-warn">5</span><span class="back"><a href="#routine-assessment-by-severity">back to table</a></span></summary>
+<div class="body"><table><thead><tr><th scope="col">Routine</th><th scope="col">Assessment</th></tr></thead><tbody>
+<tr><td class="obj">adjustinventorybatch</td><td class="msg">Routine matches (1 params + 1 conversion artifact(s)) | Routine Assessment Agent: body conversion looks correct (PostgreSQL limitations: SET NOCOUNT / SET XACT_ABORT settings omitted (PostgreSQL aborts the transaction on error))</td></tr>
+<tr><td class="obj">getadmindashboard</td><td class="msg">Routine matches (2 params + 2 conversion artifact(s)) | Routine Assessment Agent: body conversion looks correct (PostgreSQL limitations: SET NOCOUNT omitted)</td></tr>
+<tr><td class="obj">placeorderfromcart</td><td class="msg">Routine matches (5 parameters) | Routine Assessment Agent: body conversion looks correct (PostgreSQL limitations: SET NOCOUNT / SET XACT_ABORT settings omitted; UPDLOCK/HOLDLOCK table hints replaced by FOR UPDATE / FOR SHARE row locks)</td></tr>
+<tr><td class="obj">searchbooks</td><td class="msg">Routine matches (5 parameters) | Routine Assessment Agent: body conversion looks correct (PostgreSQL limitations: SET NOCOUNT omitted)</td></tr>
+<tr><td class="obj">updateofferstatus</td><td class="msg">Routine matches (4 parameters) | Routine Assessment Agent: body conversion looks correct (PostgreSQL limitations: SET NOCOUNT / SET XACT_ABORT settings omitted)</td></tr>
+</tbody></table></div></details>
+<h3 id="errors-when-the-objects-operate">Errors When the Objects Operate</h3>
+<p>After the load, the validation put one test row into each table and called each routine. The test rolled back each change.</p>
+<details><summary>Show the objects that the test did not run<span class="back"><a href="#migration-overview">back to overview</a></span></summary>
+<div class="body"><table><thead><tr><th scope="col">Object</th><th scope="col">Type</th><th scope="col">Reason</th></tr></thead><tbody>
+<tr><td class="obj">bob_book_store_dbo.adjustinventorybatch(IN p_adjustments bob_book_store_dbo.inventoryadjustment[], INOUT p_result_cursor refcursor)</td><td>procedure</td><td>The object did not accept the test values.</td></tr>
+<tr><td class="obj">bob_book_store_dbo.updateofferstatus(IN p_offerid integer, IN p_expectedversion bytea, IN p_newstatus integer, IN p_actor character varying)</td><td>procedure</td><td>The object did not accept the test values.</td></tr>
+</tbody></table></div></details>
+</section>
+<p>The source database has no user triggers, so the Triggers row shows 0 objects and a 0.0% coverage figure that does not apply. Its 9 checks cover the 9 PostgreSQL triggers that emulate SQL Server rowversion, and all 9 passed. The source also has <strong>no views and no user-defined functions</strong> (we confirmed this in <code>sys.views</code> and <code>sys.objects</code>), so those categories do not apply and are left out of the table. The PostgreSQL schema has 9 trigger functions, and they are the expected companions of the rowversion triggers.</p>
+<h3 id="issue-clusters">Issue Clusters</h3>
+<blockquote><p>🔴 <strong>0</strong> critical · 🟠 <strong>0</strong> high · 🟡 <strong>3</strong> medium · 🟢 <strong>1</strong> low</p></blockquote>
+<table>
+<thead><tr>
+<th scope="col"></th>
+<th scope="col">Cluster</th>
+</tr></thead><tbody>
+<tr>
+<td>🟡</td>
+<td>Case-insensitive comparisons lost in 2 stored procedures (<code>placeorderfromcart</code>, <code>searchbooks</code>). SQL Server's <code>SQL_Latin1_General_CP1_CI_AS</code> collation is not reproduced: a <code>citext</code> column compared with a <code>varchar</code> parameter, a <code>text</code> column and a <code>CASE</code> on a <code>varchar</code> all compare case-sensitively. Fix by casting to <code>citext</code> or comparing with <code>lower()</code></td>
+</tr>
+<tr>
+<td>🟡</td>
+<td>Calling conventions changed for all 5 stored procedures. Implicit result sets now come back as refcursors in 3 procedures, the table-valued parameter became a composite array, the rowversion token changed from <code>binary(8)</code> to <code>bigint</code>, and transaction control moved to the caller. The application data-access layer needs updating</td>
+</tr>
+<tr>
+<td>🟡</td>
+<td>NULL semantics of the unique index on <code>customer.sub</code> differ. SQL Server allows one NULL, PostgreSQL allows any number. Recreate the index with <code>NULLS NOT DISTINCT</code></td>
+</tr>
+<tr>
+<td>🟢</td>
+<td>The <code>InventoryAdjustment</code> table type lost its PRIMARY KEY and NOT NULL rules when it became a composite type. Duplicate or NULL entries are still rejected, but later and with a different error message</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total (4 clusters)</strong></td>
+</tr>
+</tbody></table>
+<blockquote><p><strong>How to read the scores:</strong> The <strong>Database Storage Objects Validation Score</strong> and <strong>Database Code Objects Validation Score</strong> represent the percentage of <strong>in-scope</strong> source objects (detected in MSSQL) that passed validation. The denominator excludes source objects that failed to load from the source schema (they could not be validated and are listed in the section <em>Items that are not in the scores</em>), and excludes objects that were out of migration scope — those are counted separately under <code>out_of_migration_scope</code>. The Migration Overview combines object totals (from schema files), loaded counts (from database catalogs), and check-level quality (pass/warn/fail rates) in a single table. When "Total" exceeds "Loaded" for a category, it indicates schema load failures. Out-of-scope objects are not part of either number. A category that the Validator could not match by name shows <code>n/a — not scored</code> and is not part of either number. Categories like Columns, Constraints, and Type Mappings show "—" for coverage columns because they validate properties <em>within</em> migrated objects rather than top-level object existence — their quality is captured in the Checks columns.</p></blockquote>
+<p><strong>Production Readiness:</strong> The grade is severity-driven: ANY critical issues → 🔴 NOT READY FOR PRODUCTION; no critical but ANY high issues → 🟡 CONDITIONAL; otherwise → 🟢 READY FOR PRODUCTION.</p>
+<hr>
+<h2 id="what-needs-immediate-attention">🔍 What Needs Immediate Attention</h2>
+<p>No finding blocks deployment. The three medium findings below change how the application sees the database, and they should be fixed or accounted for in the application before cut-over.</p>
+<h3 id="case-insensitive-comparisons-lost-in-two-stored-procedures">🟡 Case-Insensitive Comparisons Lost in Two Stored Procedures</h3>
+<p>The whole source database uses <code>SQL_Latin1_General_CP1_CI_AS</code>, so every string comparison in SQL Server ignores case and trailing spaces. The conversion kept this in <code>searchbooks</code>' text search, where it explicitly uses <code>lower()</code>. It did not keep it in three other places:</p>
+<blockquote><p><strong>Affected objects</strong> (3 comparisons in 2 procedures):</p>
+<ul>
+<li><code>bob_book_store_dbo.placeorderfromcart</code>: <code>WHERE Sub = p_customersub</code>. <code>sub</code> is <code>citext</code>, but the parameter is <code>varchar(450)</code>.</li>
+<li><code>bob_book_store_dbo.placeorderfromcart</code>: <code>WHERE CorrelationId = p_correlationid</code>. Both sides are <code>text</code>.</li>
+<li><code>bob_book_store_dbo.searchbooks</code>: <code>CASE p_sort WHEN 'PriceAsc' ...</code>.</li>
+</ul></blockquote>
+<p>We tested this on the live PostgreSQL 17 server. <code>'ABC-123'::citext = 'abc-123'::varchar(450)</code> returns <strong>false</strong>: PostgreSQL resolves the comparison as <code>text = text</code>, which also means the unique index on <code>sub</code> is not used. <code>CASE 'priceasc'::varchar WHEN 'PriceAsc'</code> falls through to the default branch. On SQL Server, the same expressions return <em>equal</em> and <em>matched</em>. SQL Server also treats <code>'abc '</code> as equal to <code>'abc'</code>, but PostgreSQL <code>text</code> does not.</p>
+<blockquote><p><strong>Risk</strong>: If the application passes a customer <code>sub</code> or cart correlation ID in a different case from the stored value, checkout fails with "Select an active delivery address from your account." or "There are no in-stock items to order." A sort option such as <code>priceasc</code> silently falls back to name order.</p></blockquote>
+<p><strong>Recommended fix</strong> (edit these lines in the procedure bodies and redeploy with <code>CREATE OR REPLACE PROCEDURE</code>; the signatures stay the same):</p>
+<pre><code class="language-sql">-- placeorderfromcart: force a citext comparison (also lets customer_ix_sub be used)
+SELECT Id INTO v_customerid FROM bob_book_store_dbo.Customer
+ WHERE Sub = p_customersub::citext;
+
+-- placeorderfromcart: case-insensitive cart lookup
+SELECT Id INTO v_cartid FROM bob_book_store_dbo.ShoppingCart
+ WHERE lower(CorrelationId) = lower(p_correlationid);
+
+-- searchbooks: case-insensitive sort keyword
+v_orderby := CASE lower(p_sort)
+    WHEN 'priceasc'  THEN 'b.Price ASC NULLS FIRST, b.Id ASC NULLS FIRST'
+    WHEN 'pricedesc' THEN 'b.Price DESC NULLS LAST, b.Id ASC NULLS FIRST'
+    ELSE 'b.Name ASC NULLS FIRST, b.Id ASC NULLS FIRST' END;
+
+-- Optional: support the cart lookup with an expression index
+CREATE INDEX shoppingcart_ix_correlationid_lower
+    ON bob_book_store_dbo.shoppingcart (lower(correlationid));</code></pre>
+<h3 id="stored-procedure-calling-conventions-changed">🟡 Stored Procedure Calling Conventions Changed</h3>
+<p>All 5 procedures loaded and their SQL parses and runs against the live tables. We ran the main queries of <code>getadmindashboard</code>, <code>searchbooks</code>, <code>updateofferstatus</code> and <code>placeorderfromcart</code> directly with sample values, and none of them errored. However, the way the application calls them has changed:</p>
+<blockquote><p><strong>Affected objects</strong> (5 total):</p>
+<ul>
+<li><code>getadmindashboard</code> returns its 2 result sets through <code>INOUT</code> refcursors <code>p_result_cursor1</code>/<code>p_result_cursor2</code>.</li>
+<li><code>adjustinventorybatch</code> returns its result set through <code>p_result_cursor</code> and takes <code>inventoryadjustment[]</code> instead of a table-valued parameter.</li>
+<li><code>searchbooks</code> returns its page through a cursor with the <strong>fixed name</strong> <code>searchbooks_result</code>, which is not one of its parameters.</li>
+<li><code>updateofferstatus</code> still takes the concurrency token as <code>bytea</code>, but the <code>rowversion</code> columns are now <code>bigint</code>.</li>
+<li><code>placeorderfromcart</code>, <code>updateofferstatus</code> and <code>adjustinventorybatch</code> no longer commit internally. The caller's transaction is now the unit of work.</li>
+</ul></blockquote>
+<blockquote><p><strong>Risk</strong>: Data-access code written for SQL Server gets empty results, or "cursor does not exist" errors, unless it reads the cursors inside the same transaction. The cursors and the <code>ON COMMIT DROP</code> temp tables they read from disappear at commit. Calling <code>searchbooks</code> a second time in the same transaction while the first page's cursor is still open may be rejected when the procedure drops its temp table. We did not execute this case, so treat it as unverified, and commit or <code>CLOSE searchbooks_result</code> between calls.</p></blockquote>
+<p><strong>Recommended fix:</strong> update the application calls as shown below.</p>
+<pre><code class="language-sql">BEGIN;
+-- result sets via refcursor: read before COMMIT
+CALL bob_book_store_dbo.getadmindashboard('2026-12-01 00:00:00', 5, 'dash1', 'dash2');
+FETCH ALL FROM dash1;
+FETCH ALL FROM dash2;
+
+-- fixed cursor name for searchbooks
+CALL bob_book_store_dbo.searchbooks('tolkien', 'PriceAsc', 1, 20, NULL);
+FETCH ALL FROM searchbooks_result;
+
+-- table-valued parameter -&gt; array of composite values
+CALL bob_book_store_dbo.adjustinventorybatch(
+     ARRAY[ROW(1, 5), ROW(2, -1)]::bob_book_store_dbo.inventoryadjustment[], 'adj');
+FETCH ALL FROM adj;
+COMMIT;
+
+-- rowversion token: send the bigint as the 8-byte big-endian value the procedure expects
+CALL bob_book_store_dbo.updateofferstatus(
+     42, (SELECT int8send(rowversion) FROM bob_book_store_dbo.offer WHERE id = 42), 1, 'admin@example.com');</code></pre>
+<p>We tested that <code>int8send(21)</code> produces <code>\x0000000000000015</code> and that the procedure's decoding returns <code>21</code> from it. If you use Entity Framework, map the <code>RowVersion</code> properties as <code>long</code> concurrency tokens instead of <code>byte[]</code>.</p>
+<h3 id="unique-index-on-customer-sub-accepts-multiple-nulls">🟡 Unique Index on <code>customer.sub</code> Accepts Multiple NULLs</h3>
+<p><code>IX_Sub</code> on the nullable <code>Customer.Sub</code> column became <code>customer_ix_sub</code> without <code>NULLS NOT DISTINCT</code>. SQL Server allows only one customer with a NULL <code>Sub</code>, but PostgreSQL allows any number. The case-insensitive uniqueness is correctly preserved by the <code>citext</code> type.</p>
+<blockquote><p><strong>Risk</strong>: The database will accept duplicate "anonymous" customer rows that SQL Server would have rejected.</p></blockquote>
+<p><strong>Recommended fix</strong> (PostgreSQL 17 supports this natively):</p>
+<pre><code class="language-sql">DROP INDEX bob_book_store_dbo.customer_ix_sub;
+CREATE UNIQUE INDEX customer_ix_sub
+    ON bob_book_store_dbo.customer (sub) NULLS NOT DISTINCT;</code></pre>
+<hr>
+<h2 id="additional-observations">📋 Additional Observations</h2>
+<ul>
+<li>🟢 <strong>Table-type constraints (LOW)</strong>: SQL Server's <code>dbo.InventoryAdjustment</code> has <code>PRIMARY KEY (BookId)</code> and <code>NOT NULL</code> on both columns. The PostgreSQL composite type <code>inventoryadjustment (bookid integer, delta integer)</code> cannot carry these rules. <code>adjustinventorybatch</code> still rejects duplicate or NULL entries through its row-count check, but with the message "A book was missing or the adjustment would leave its stock outside the valid range". The caller does not get an up-front parameter error. To restore an explicit check, add it after the array is unpacked into the temp table:</li>
+</ul>
+<pre><code class="language-sql">  IF EXISTS (SELECT 1 FROM temp_adjustments_a41387c9 WHERE bookid IS NULL OR delta IS NULL)
+     OR EXISTS (SELECT 1 FROM temp_adjustments_a41387c9 GROUP BY bookid HAVING count(*) &gt; 1) THEN
+      RAISE EXCEPTION 'Each book may appear once, with a non-null adjustment.';
+  END IF;</code></pre>
+<ul>
+<li><strong>Stray temporary table <code>matches</code></strong>: The source script has a top-level <code>CREATE TABLE #Matches</code>, and the conversion faithfully turned it into <code>CREATE TEMPORARY TABLE IF NOT EXISTS matches</code>. It exists only in the session that ran the script, which is why a primary key appears in <code>pg_temp_5.matches</code> with no permanent SQL Server counterpart. It is harmless, but we recommend removing that statement from the deployment script.</li>
+<li><strong>Sequences after data load</strong>: The identity sequences and <code>rowversion_seq</code> have already advanced during testing (for example, <code>order_id_seq</code> is at 2 and <code>rowversion_seq</code> is at 21). All tables are currently empty. After loading production data, reset the sequences with <code>SELECT setval('bob_book_store_dbo.book_id_seq', (SELECT COALESCE(max(id),1) FROM bob_book_store_dbo.book));</code> for each table. Also reset <code>rowversion_seq</code> above the largest migrated rowversion value.</li>
+<li><strong>Rowversion emulation</strong>: SQL Server rowversion is read-only. The PostgreSQL <code>bigint</code> columns accept explicit values on <code>INSERT</code>, and only <code>UPDATE</code> is overridden by the triggers. Make sure the application never writes the column.</li>
+<li><strong>Sort order</strong>: <code>ORDER BY b.Name</code> in <code>searchbooks</code> uses the database collation <code>en_US.utf8</code> rather than SQL Server's <code>SQL_Latin1_General_CP1_CI_AS</code>. The ordering of punctuation and of names that differ only in case can differ slightly. NULL ordering was correctly preserved with <code>NULLS FIRST</code>.</li>
+</ul>
+<hr>
+<h2 id="what-we-could-not-verify">🔒 What We Could Not Verify</h2>
+<p>We inspected both catalogs, compared the source and target DDL statement by statement, and ran representative queries and expressions on both servers. All tables are empty, so data-level checks did not apply. Specific gaps:</p>
+<ul>
+<li>The stored procedures were not run end-to-end with <code>CALL</code>, because the assessment environment was read-only. Their component queries were run and resolve correctly, but locking (<code>FOR UPDATE</code>/<code>FOR SHARE</code>) and the re-call behaviour of <code>searchbooks</code> within one transaction were not tested.</li>
+<li>The application data-access layer was not examined. The impact of the cursor-based results and the <code>bigint</code> rowversion depends on how the application (apparently Entity Framework, given <code>__MigrationHistory</code>) calls the database.</li>
+<li>Case-sensitivity of ad-hoc application queries against the <code>text</code> columns (for example <code>email</code> or <code>username</code>) was outside what the schema alone can show.</li>
+</ul>
+<hr>
+<h2 id="recommended-action-plan">✅ Recommended Action Plan</h2>
+<p><strong>🔴 Before any testing:</strong></p>
+<ol>
+<li>Update <code>placeorderfromcart</code> and <code>searchbooks</code> to use the case-insensitive comparisons shown above (<code>p_customersub::citext</code>, <code>lower(CorrelationId) = lower(p_correlationid)</code>, <code>CASE lower(p_sort)</code>).</li>
+<li>Recreate <code>customer_ix_sub</code> with <code>NULLS NOT DISTINCT</code>.</li>
+</ol>
+<p><strong>🟡 Before go-live:</strong></p>
+<ol start="3">
+<li>Update the application to call each procedure inside an explicit transaction and <code>FETCH</code> its cursors (<code>dash1</code>/<code>dash2</code>, <code>adj</code>, <code>searchbooks_result</code>) before <code>COMMIT</code>.</li>
+<li>Change the rowversion handling to <code>bigint</code> (<code>long</code> in .NET) and send it to <code>updateofferstatus</code> as <code>int8send(rowversion)</code>, or change that parameter to <code>bigint</code>.</li>
+<li>Pass inventory adjustments as <code>inventoryadjustment[]</code> arrays, and optionally add the duplicate/NULL check shown above.</li>
+<li>Remove the top-level <code>CREATE TEMPORARY TABLE IF NOT EXISTS matches</code> statement from the deployment script.</li>
+</ol>
+<p><strong>🟢 Post-migration hardening:</strong></p>
+<ol start="7">
+<li>After the data load, <code>setval</code> every identity sequence and <code>rowversion_seq</code> to the current maximums.</li>
+<li>Run end-to-end checkout, offer-status and inventory scenarios with mixed-case inputs to confirm the fixes.</li>
+</ol>
+<hr>
+<h2 id="scoring-methodology">📐 Scoring Methodology</h2>
+<p><strong>Migration Overview</strong> provides a unified view combining object coverage (source vs migrated counts) with check-level quality (pass/warn/fail rates) across all major categories.</p>
+<p><strong>Database Storage Objects Validation Score</strong> and <strong>Database Code Objects Validation Score</strong> measure transformation completeness per object group. Each score is the percentage of <strong>in-scope</strong> source objects (detected in MSSQL) that passed validation checks. The denominator excludes source objects that failed to load from the source schema, because they could not be validated, and excludes objects that were out of migration scope — an object nothing had to be produced for is evidence neither way. Those are reported separately under <code>out_of_migration_scope</code>.</p>
+<table>
+<thead><tr>
+<th scope="col">Score</th>
+<th scope="col">Categories Included</th>
+</tr></thead><tbody>
+<tr>
+<td>Database Storage Objects Validation Score</td>
+<td>Tables, Indexes</td>
+</tr>
+<tr>
+<td>Database Code Objects Validation Score</td>
+<td>Views, Procedures, Functions, Triggers</td>
+</tr>
+</tbody></table>
+<p><strong>Issue Cluster Severity Levels:</strong></p>
+<table>
+<thead><tr>
+<th scope="col">Severity</th>
+<th scope="col">Meaning</th>
+</tr></thead><tbody>
+<tr>
+<td>🔴 Critical — systemic/unfixable requiring re-migration</td>
+<td>Blocks production deployment</td>
+</tr>
+<tr>
+<td>🟠 High — runtime failure, missing objects, schema errors</td>
+<td>Must be resolved before production</td>
+</tr>
+<tr>
+<td>🟡 Medium — behavioral difference</td>
+<td>Should be reviewed and addressed</td>
+</tr>
+<tr>
+<td>🟢 Low — cosmetic or unlikely</td>
+<td>Advisory, low risk</td>
+</tr>
+</tbody></table>
+<p>Related issues sharing a root cause are grouped into a single cluster. This approach identifies the <em>number of distinct problems</em>, not the volume of affected objects — a single root cause that affects 100 objects is one problem, not 100.</p>
+<p><strong>Production Readiness Grading:</strong></p>
+<ul>
+<li>🔴 <strong>NOT READY FOR PRODUCTION</strong> — ANY critical issues present (critical_clusters &gt; 0)</li>
+<li>🟡 <strong>CONDITIONAL</strong> — No critical but ANY high issues present (high_clusters &gt; 0)</li>
+<li>🟢 <strong>READY FOR PRODUCTION</strong> — No critical or high-severity issues</li>
+</ul>
+<p>The grading prioritizes issue severity. Even high validation scores do not override critical or high-severity issues that require immediate attention before production deployment.</p>
+<hr>
+<blockquote><p>📊 <strong>Schema Migration Assessment (version 0.3b12)</strong> · MSSQL → PostgreSQL · December 10, 2026 at 21:26 UTC</p></blockquote>
+<hr>
+<h3 id="application-impact-table-valued-parameter-signature-change">Application Impact: Table-Valued Parameter Signature Change</h3>
+<p><strong>1 stored procedures</strong> accepted MSSQL Table-Valued Parameters (TVPs). PostgreSQL has no table-valued parameters, so each TVP parameter was converted to a PostgreSQL <strong>array</strong> parameter (the procedure rebuilds the table internally from the array). The PostgreSQL schema is correct and is NOT a schema defect — but the procedure signature changed.</p>
+<p><strong>Application code changes required:</strong> Callers of these procedures must be updated to pass a PostgreSQL array instead of a table-valued parameter. Affected procedures:</p>
+<ul>
+<li><code>bob_book_store_dbo.adjustinventorybatch</code> — parameter(s): p_adjustments</li>
+</ul>
+<pre><code class="language-sql">-- Before (MSSQL): build and pass a table-valued parameter
+DECLARE @codes AlertCode_Table;
+INSERT INTO @codes VALUES (100), (200);
+EXEC my_proc @Id = 42, @Codes = @codes;
+-- After (PostgreSQL): pass an array
+CALL my_proc(42, ARRAY[ROW(100), ROW(200)]::public.alertcode_table[]);</code></pre>
+<h2 id="items-that-are-not-in-the-scores">Items that are not in the scores</h2>
+<p>The validation run did not include these items in the scores. The lists are for your review.</p>
+<p>&lt;details&gt; &lt;summary&gt;Objects of PostgreSQL extensions (3)&lt;/summary&gt;</p>
+<ul>
+<li>public.geography_columns</li>
+<li>public.geometry_columns</li>
+<li>public.spatial_ref_sys</li>
+</ul>
+<p>&lt;/details&gt;</p>
+<section data-source="json">
+<hr>
+<h2 id="appendix-c-expected-postgresql-extras">Appendix C: Expected PostgreSQL Extras</h2>
+<details id="ap-benign-constraints"><summary>Constraints<span class="pill p-benign">1</span><span class="back"><a href="#migration-overview">back to overview</a></span></summary>
+<div class="body">
+<h4 id="ap-benign-constraints-r1-primary-key-exists-in-postgresql-but-not-in-mssql"> Primary key exists in PostgreSQL but not in MSSQL<span class="pill p-benign">1</span></h4>
+<table><thead><tr><th scope="col">Object</th><th scope="col">MSSQL</th><th scope="col">PostgreSQL</th><th scope="col">Detail</th></tr></thead><tbody>
+<tr><td class="obj">PK(pg_temp_5.matches)</td><td class="obj">—</td><td class="obj">id</td><td class="msg">Primary key exists in PostgreSQL but not in MSSQL</td></tr>
+</tbody></table>
+</div></details>
+</section>
+</body>
+</html>

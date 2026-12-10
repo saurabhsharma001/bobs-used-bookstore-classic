@@ -1,0 +1,199 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Private Linux .NET 10 bookstore connected to the Classic SQL Server Express instance
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+  SubnetId:
+    Type: AWS::EC2::Subnet::Id
+  SqlInstanceId:
+    Type: AWS::EC2::Instance::Id
+  SqlSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+  SqlHostRole:
+    Type: String
+  SqlPrivateIp:
+    Type: String
+    AllowedPattern: '[0-9]+(\.[0-9]+){3}'
+  ArtifactBucket:
+    Type: String
+    AllowedPattern: '[a-z0-9][a-z0-9-]{1,61}[a-z0-9]'
+  ArtifactSha256:
+    Type: String
+    AllowedPattern: '[a-f0-9]{64}'
+  LinuxAmi:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+Resources:
+  AppSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Bookstore Linux with outbound HTTPS and SQL Server
+      VpcId: !Ref VpcId
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 1433
+          ToPort: 1433
+          DestinationSecurityGroupId: !Ref SqlSecurityGroupId
+  SqlIngress:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !Ref SqlSecurityGroupId
+      IpProtocol: tcp
+      FromPort: 1433
+      ToPort: 1433
+      SourceSecurityGroupId: !Ref AppSecurityGroup
+  AppLoginSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Description: Dedicated SQL Server login password for the Linux bookstore
+      GenerateSecretString:
+        PasswordLength: 48
+        ExcludePunctuation: true
+  LinuxRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: ec2.amazonaws.com}
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore
+      Policies:
+        - PolicyName: ReadBookstoreDeployment
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource:
+                  - !Sub arn:${AWS::Partition}:s3:::${ArtifactBucket}/net10-linux/${ArtifactSha256}.tar.gz
+                  - !Sub arn:${AWS::Partition}:s3:::${ArtifactBucket}/net10-linux/${AWS::StackName}/sql-server.cer
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Ref AppLoginSecret
+  SqlSetupPolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: !Sub '${AWS::StackName}-sql-setup'
+      Roles: [!Ref SqlHostRole]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: secretsmanager:GetSecretValue
+            Resource: !Ref AppLoginSecret
+          - Effect: Allow
+            Action: s3:PutObject
+            Resource: !Sub arn:${AWS::Partition}:s3:::${ArtifactBucket}/net10-linux/${AWS::StackName}/sql-server.cer
+  LinuxProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref LinuxRole]
+  LinuxHost:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref LinuxAmi
+      InstanceType: t3.small
+      IamInstanceProfile: !Ref LinuxProfile
+      MetadataOptions:
+        HttpTokens: required
+      NetworkInterfaces:
+        - DeviceIndex: '0'
+          AssociatePublicIpAddress: false
+          GroupSet: [!Ref AppSecurityGroup]
+          SubnetId: !Ref SubnetId
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            Encrypted: true
+            DeleteOnTermination: true
+            VolumeSize: 16
+            VolumeType: gp3
+      Tags:
+        - Key: Name
+          Value: !Ref AWS::StackName
+  SqlSetupDocument:
+    Type: AWS::SSM::Document
+    Properties:
+      DocumentType: Command
+      DocumentFormat: YAML
+      UpdateMethod: NewVersion
+      Content:
+        schemaVersion: '2.2'
+        mainSteps:
+          - action: aws:runPowerShellScript
+            name: configureSql
+            inputs:
+              timeoutSeconds: '900'
+              runCommand:
+                - !Sub |
+                    $env:AWS_REGION = '${AWS::Region}'
+                    $env:BOOKSTORE_STACK = '${AWS::StackName}'
+                    $env:BOOKSTORE_BUCKET = '${ArtifactBucket}'
+                    $env:BOOKSTORE_SECRET = '${AppLoginSecret}'
+                    $env:BOOKSTORE_SQL_IP = '${SqlPrivateIp}'
+                    $env:BOOKSTORE_LINUX_IP = '${LinuxHost.PrivateIp}'
+                - |
+                  # EMBED_WINDOWS
+  SqlSetup:
+    Type: AWS::SSM::Association
+    DependsOn: [SqlSetupPolicy, SqlIngress]
+    Properties:
+      Name: !Ref SqlSetupDocument
+      DocumentVersion: '$LATEST'
+      WaitForSuccessTimeoutSeconds: 1000
+      Targets:
+        - Key: InstanceIds
+          Values: [!Ref SqlInstanceId]
+  AppInstallDocument:
+    Type: AWS::SSM::Document
+    Properties:
+      DocumentType: Command
+      DocumentFormat: YAML
+      UpdateMethod: NewVersion
+      Content:
+        schemaVersion: '2.2'
+        parameters:
+          artifactSha256:
+            type: String
+            allowedPattern: '[a-f0-9]{64}'
+            interpolationType: ENV_VAR
+        mainSteps:
+          - action: aws:runShellScript
+            name: installBookstore
+            inputs:
+              timeoutSeconds: '900'
+              runCommand:
+                - !Sub |
+                    export AWS_REGION='${AWS::Region}'
+                    export BOOKSTORE_STACK='${AWS::StackName}'
+                    export BOOKSTORE_BUCKET='${ArtifactBucket}'
+                    export BOOKSTORE_SECRET='${AppLoginSecret}'
+                    export BOOKSTORE_SQL_IP='${SqlPrivateIp}'
+                - |
+                  # EMBED_LINUX
+  AppInstall:
+    Type: AWS::SSM::Association
+    DependsOn: SqlSetup
+    Properties:
+      Name: !Ref AppInstallDocument
+      DocumentVersion: '$LATEST'
+      WaitForSuccessTimeoutSeconds: 1000
+      Parameters:
+        artifactSha256: [!Ref ArtifactSha256]
+      Targets:
+        - Key: InstanceIds
+          Values: [!Ref LinuxHost]
+Outputs:
+  InstanceId:
+    Value: !Ref LinuxHost
+  AppPort:
+    Value: '8081'
+  DatabaseName:
+    Value: BookStoreClassic

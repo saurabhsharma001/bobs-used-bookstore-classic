@@ -1,0 +1,18 @@
+{
+  "version": "2.0",
+  "database_name": "bob-book-store",
+  "execution_order": [
+    {
+      "file": "postgres-completed-deployment.sql",
+      "type": "all",
+      "object_count": 70
+    }
+  ],
+  "custom_rules": [
+    "custom_rules_20261210T213157Z.json"
+  ],
+  "source": "assembled_source.sql",
+  "validation_reports": "RoutineConversion_bob-book-store_report_artifacts.zip",
+  "constraints_filtered_file": "postgres-deployment-constraints-filtered.sql",
+  "constraints_only_file": "postgres-deployment-constraints-only.sql"
+}

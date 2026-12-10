@@ -1,0 +1,4953 @@
+{
+  "metadata": {
+    "timestamp": "20261210_212616",
+    "tool_version": "0.3b12",
+    "mssql_schema": "/tmp/source.sql",
+    "postgres_schema": "/tmp/target.sql",
+    "overall_status": "SKIPPED",
+    "summary": {
+      "total_checks": 365,
+      "passed": 364,
+      "failed": 0,
+      "warnings": 1,
+      "errors": 0,
+      "schema_checks_failed": 0
+    }
+  },
+  "detected_issues": [],
+  "out_of_migration_scope": {},
+  "migration_scope": {
+    "catalog_version": 1,
+    "categories": {}
+  },
+  "not_scored": {
+    "extension_objects": [
+      {
+        "name": "public.geography_columns"
+      },
+      {
+        "name": "public.geometry_columns"
+      },
+      {
+        "name": "public.spatial_ref_sys"
+      }
+    ]
+  },
+  "schema_checks": [],
+  "not_validated": {
+    "source_did_not_load": []
+  },
+  "schema_load_results": {
+    "mssql": {
+      "success": true,
+      "errors": [],
+      "notes": [],
+      "batch_stats": {
+        "total_statements": 70,
+        "successful_statements": 70,
+        "failed_statements": 0,
+        "success_rate": 100.0,
+        "errors_by_category": {},
+        "failed_by_object_type": {},
+        "out_of_scope_failed_by_object_type": {},
+        "loader_limited_statements": 0,
+        "synthesized_boundaries": 0,
+        "in_scope_failed_statements": 0,
+        "out_of_scope_failed_statements": 0,
+        "out_of_scope_schemas": {},
+        "statements_attempted": 70,
+        "in_scope_attempted": 70,
+        "in_scope_successful": 70,
+        "statements_not_attempted": 0
+      }
+    },
+    "postgres": {
+      "success": true,
+      "errors": [],
+      "notes": [],
+      "load_gaps": {},
+      "batch_stats": {
+        "total_statements": 93,
+        "successful_statements": 93,
+        "failed_statements": 0,
+        "success_rate": 100.0,
+        "errors_by_category": {},
+        "failed_by_object_type": {},
+        "out_of_scope_failed_by_object_type": {},
+        "loader_limited_statements": 0,
+        "synthesized_boundaries": 0,
+        "in_scope_failed_statements": 0,
+        "out_of_scope_failed_statements": 0,
+        "out_of_scope_schemas": {},
+        "statements_attempted": 93,
+        "in_scope_attempted": 93,
+        "in_scope_successful": 93,
+        "statements_not_attempted": 0
+      },
+      "truncation_collisions": [],
+      "load_failures_summary": {
+        "failed_statements": 0,
+        "loader_limited": 0,
+        "synthesized_boundaries": 0,
+        "in_scope_failed_statements": 0,
+        "out_of_scope_failed_statements": 0,
+        "sample": []
+      },
+      "load_failure_report_error": null
+    }
+  },
+  "validators": {
+    "TableValidator": {
+      "validator_name": "TableValidator",
+      "status": "PASS",
+      "total_checks": 11,
+      "passed": 11,
+      "failed": 0,
+      "warnings": 0,
+      "errors": 0,
+      "results": [
+        {
+          "validator_name": "TableValidator",
+          "object_type": "table",
+          "object_name": "__migrationhistory",
+          "status": "PASS",
+          "message": "Table exists in both databases (matched via folded)",
+          "mssql_value": "dbo.__MigrationHistory",
+          "postgres_value": "bob_book_store_dbo.__migrationhistory",
+          "details": {
+            "match_type": "folded",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TableValidator",
+          "object_type": "table",
+          "object_name": "address",
+          "status": "PASS",
+          "message": "Table exists in both databases (matched via folded)",
+          "mssql_value": "dbo.Address",
+          "postgres_value": "bob_book_store_dbo.address",
+          "details": {
+            "match_type": "folded",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TableValidator",
+          "object_type": "table",
+          "object_name": "book",
+          "status": "PASS",
+          "message": "Table exists in both databases (matched via folded)",
+          "mssql_value": "dbo.Book",
+          "postgres_value": "bob_book_store_dbo.book",
+          "details": {
+            "match_type": "folded",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TableValidator",
+          "object_type": "table",
+          "object_name": "customer",
+          "status": "PASS",
+          "message": "Table exists in both databases (matched via folded)",
+          "mssql_value": "dbo.Customer",
+          "postgres_value": "bob_book_store_dbo.customer",
+          "details": {
+            "match_type": "folded",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TableValidator",
+          "object_type": "table",
+          "object_name": "offer",
+          "status": "PASS",
+          "message": "Table exists in both databases (matched via folded)",
+          "mssql_value": "dbo.Offer",
+          "postgres_value": "bob_book_store_dbo.offer",
+          "details": {
+            "match_type": "folded",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TableValidator",
+          "object_type": "table",
+          "object_name": "offerstatushistory",
+          "status": "PASS",
+          "message": "Table exists in both databases (matched via folded)",
+          "mssql_value": "dbo.OfferStatusHistory",
+          "postgres_value": "bob_book_store_dbo.offerstatushistory",
+          "details": {
+            "match_type": "folded",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TableValidator",
+          "object_type": "table",
+          "object_name": "order",
+          "status": "PASS",
+          "message": "Table exists in both databases (matched via folded)",
+          "mssql_value": "dbo.Order",
+          "postgres_value": "bob_book_store_dbo.order",
+          "details": {
+            "match_type": "folded",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TableValidator",
+          "object_type": "table",
+          "object_name": "orderitem",
+          "status": "PASS",
+          "message": "Table exists in both databases (matched via folded)",
+          "mssql_value": "dbo.OrderItem",
+          "postgres_value": "bob_book_store_dbo.orderitem",
+          "details": {
+            "match_type": "folded",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TableValidator",
+          "object_type": "table",
+          "object_name": "referencedata",
+          "status": "PASS",
+          "message": "Table exists in both databases (matched via folded)",
+          "mssql_value": "dbo.ReferenceData",
+          "postgres_value": "bob_book_store_dbo.referencedata",
+          "details": {
+            "match_type": "folded",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TableValidator",
+          "object_type": "table",
+          "object_name": "shoppingcart",
+          "status": "PASS",
+          "message": "Table exists in both databases (matched via folded)",
+          "mssql_value": "dbo.ShoppingCart",
+          "postgres_value": "bob_book_store_dbo.shoppingcart",
+          "details": {
+            "match_type": "folded",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TableValidator",
+          "object_type": "table",
+          "object_name": "shoppingcartitem",
+          "status": "PASS",
+          "message": "Table exists in both databases (matched via folded)",
+          "mssql_value": "dbo.ShoppingCartItem",
+          "postgres_value": "bob_book_store_dbo.shoppingcartitem",
+          "details": {
+            "match_type": "folded",
+            "rule_status": "PASS"
+          }
+        }
+      ],
+      "mssql_object_count": 11,
+      "pg_object_count": 11,
+      "extra_pg_count": 0,
+      "not_scored": {
+        "extension_objects": [
+          "public.spatial_ref_sys"
+        ]
+      }
+    },
+    "ColumnValidator": {
+      "validator_name": "ColumnValidator",
+      "status": "PASS",
+      "total_checks": 109,
+      "passed": 109,
+      "failed": 0,
+      "warnings": 0,
+      "errors": 0,
+      "results": [
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "__migrationhistory.migrationid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "USER-DEFINED",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "__migrationhistory.contextkey",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "USER-DEFINED",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "__migrationhistory.model",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "varbinary",
+          "postgres_value": "bytea",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "__migrationhistory.productversion",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "USER-DEFINED",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "address.id",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "address.addressline1",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "address.addressline2",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "address.city",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "address.state",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "address.country",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "address.zipcode",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "address.customerid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "address.isactive",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "bit",
+          "postgres_value": "numeric",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "address.createdby",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "address.createdon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "address.updatedon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "address.rowversion",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "book.id",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "book.name",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "book.author",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "book.year",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "book.isbn",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "book.publisherid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "book.booktypeid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "book.genreid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "book.conditionid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "book.coverimageurl",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "book.summary",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "book.price",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "decimal",
+          "postgres_value": "numeric",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "book.quantity",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "book.createdby",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "book.createdon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "book.updatedon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "book.rowversion",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "customer.id",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "customer.sub",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "USER-DEFINED",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "customer.username",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "customer.firstname",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "customer.lastname",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "customer.email",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "customer.dateofbirth",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "customer.phone",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "customer.createdby",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "customer.createdon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "customer.updatedon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "customer.rowversion",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.id",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.author",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.isbn",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.bookname",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.fronturl",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.genreid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.conditionid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.publisherid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.booktypeid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.summary",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.offerstatus",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.comment",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.customerid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.bookprice",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "decimal",
+          "postgres_value": "numeric",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.createdby",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.createdon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.updatedon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offer.rowversion",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offerstatushistory.id",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offerstatushistory.offerid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offerstatushistory.previousstatus",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offerstatushistory.newstatus",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offerstatushistory.changedby",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "USER-DEFINED",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "offerstatushistory.changedon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime2",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "order.id",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "order.customerid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "order.addressid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "order.deliverydate",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "order.orderstatus",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "order.createdby",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "order.createdon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "order.updatedon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "order.rowversion",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "orderitem.id",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "orderitem.orderid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "orderitem.bookid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "orderitem.quantity",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "orderitem.createdby",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "orderitem.createdon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "orderitem.updatedon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "orderitem.rowversion",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "referencedata.id",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "referencedata.datatype",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "referencedata.text",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "referencedata.createdby",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "referencedata.createdon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "referencedata.updatedon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "referencedata.rowversion",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "shoppingcart.id",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "shoppingcart.correlationid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "shoppingcart.createdby",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "shoppingcart.createdon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "shoppingcart.updatedon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "shoppingcart.rowversion",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "shoppingcartitem.id",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "shoppingcartitem.shoppingcartid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "shoppingcartitem.bookid",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "shoppingcartitem.quantity",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "shoppingcartitem.wanttobuy",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "bit",
+          "postgres_value": "numeric",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "shoppingcartitem.createdby",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "nvarchar",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "shoppingcartitem.createdon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "shoppingcartitem.updatedon",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ColumnValidator",
+          "object_type": "column",
+          "object_name": "shoppingcartitem.rowversion",
+          "status": "PASS",
+          "message": "Data type mapping is valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        }
+      ]
+    },
+    "ConstraintValidator": {
+      "validator_name": "ConstraintValidator",
+      "status": "WARNING",
+      "total_checks": 104,
+      "passed": 103,
+      "failed": 0,
+      "warnings": 1,
+      "errors": 0,
+      "results": [
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "primary_key",
+          "object_name": "PK(__migrationhistory)",
+          "status": "PASS",
+          "message": "Primary key matches",
+          "mssql_value": "contextkey,migrationid",
+          "postgres_value": "contextkey,migrationid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "primary_key",
+          "object_name": "PK(address)",
+          "status": "PASS",
+          "message": "Primary key matches",
+          "mssql_value": "id",
+          "postgres_value": "id",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "primary_key",
+          "object_name": "PK(book)",
+          "status": "PASS",
+          "message": "Primary key matches",
+          "mssql_value": "id",
+          "postgres_value": "id",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "primary_key",
+          "object_name": "PK(customer)",
+          "status": "PASS",
+          "message": "Primary key matches",
+          "mssql_value": "id",
+          "postgres_value": "id",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "primary_key",
+          "object_name": "PK(offer)",
+          "status": "PASS",
+          "message": "Primary key matches",
+          "mssql_value": "id",
+          "postgres_value": "id",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "primary_key",
+          "object_name": "PK(offerstatushistory)",
+          "status": "PASS",
+          "message": "Primary key matches",
+          "mssql_value": "id",
+          "postgres_value": "id",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "primary_key",
+          "object_name": "PK(order)",
+          "status": "PASS",
+          "message": "Primary key matches",
+          "mssql_value": "id",
+          "postgres_value": "id",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "primary_key",
+          "object_name": "PK(orderitem)",
+          "status": "PASS",
+          "message": "Primary key matches",
+          "mssql_value": "id",
+          "postgres_value": "id",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "primary_key",
+          "object_name": "PK(referencedata)",
+          "status": "PASS",
+          "message": "Primary key matches",
+          "mssql_value": "id",
+          "postgres_value": "id",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "primary_key",
+          "object_name": "PK(shoppingcart)",
+          "status": "PASS",
+          "message": "Primary key matches",
+          "mssql_value": "id",
+          "postgres_value": "id",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "primary_key",
+          "object_name": "PK(shoppingcartitem)",
+          "status": "PASS",
+          "message": "Primary key matches",
+          "mssql_value": "id,shoppingcartid",
+          "postgres_value": "id,shoppingcartid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "primary_key",
+          "object_name": "PK(pg_temp_5.matches)",
+          "status": "WARNING",
+          "message": "Primary key exists in PostgreSQL but not in MSSQL",
+          "mssql_value": null,
+          "postgres_value": "id",
+          "details": {
+            "rule_status": "WARNING"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "foreign_key",
+          "object_name": "FK(address.customerid->customer.id)",
+          "status": "PASS",
+          "message": "Foreign key matches with cascade rules",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "foreign_key",
+          "object_name": "FK(book.booktypeid->referencedata.id)",
+          "status": "PASS",
+          "message": "Foreign key matches with cascade rules",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "foreign_key",
+          "object_name": "FK(book.conditionid->referencedata.id)",
+          "status": "PASS",
+          "message": "Foreign key matches with cascade rules",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "foreign_key",
+          "object_name": "FK(book.genreid->referencedata.id)",
+          "status": "PASS",
+          "message": "Foreign key matches with cascade rules",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "foreign_key",
+          "object_name": "FK(book.publisherid->referencedata.id)",
+          "status": "PASS",
+          "message": "Foreign key matches with cascade rules",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "foreign_key",
+          "object_name": "FK(offer.customerid->customer.id)",
+          "status": "PASS",
+          "message": "Foreign key matches with cascade rules",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "foreign_key",
+          "object_name": "FK(offer.booktypeid->referencedata.id)",
+          "status": "PASS",
+          "message": "Foreign key matches with cascade rules",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "foreign_key",
+          "object_name": "FK(offer.conditionid->referencedata.id)",
+          "status": "PASS",
+          "message": "Foreign key matches with cascade rules",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "foreign_key",
+          "object_name": "FK(offer.genreid->referencedata.id)",
+          "status": "PASS",
+          "message": "Foreign key matches with cascade rules",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "foreign_key",
+          "object_name": "FK(offer.publisherid->referencedata.id)",
+          "status": "PASS",
+          "message": "Foreign key matches with cascade rules",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "foreign_key",
+          "object_name": "FK(order.addressid->address.id)",
+          "status": "PASS",
+          "message": "Foreign key matches with cascade rules",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "foreign_key",
+          "object_name": "FK(order.customerid->customer.id)",
+          "status": "PASS",
+          "message": "Foreign key matches with cascade rules",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "foreign_key",
+          "object_name": "FK(orderitem.bookid->book.id)",
+          "status": "PASS",
+          "message": "Foreign key matches with cascade rules",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "foreign_key",
+          "object_name": "FK(orderitem.orderid->order.id)",
+          "status": "PASS",
+          "message": "Foreign key matches with cascade rules",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "foreign_key",
+          "object_name": "FK(shoppingcartitem.bookid->book.id)",
+          "status": "PASS",
+          "message": "Foreign key matches with cascade rules",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "foreign_key",
+          "object_name": "FK(shoppingcartitem.shoppingcartid->shoppingcart.id)",
+          "status": "PASS",
+          "message": "Foreign key matches with cascade rules",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "foreign_key",
+          "object_name": "FK(offerstatushistory.offerid->offer.id)",
+          "status": "PASS",
+          "message": "Foreign key matches with cascade rules",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "unique_constraint",
+          "object_name": "UQ(customer:sub)",
+          "status": "PASS",
+          "message": "Unique constraint matches",
+          "mssql_value": null,
+          "postgres_value": null,
+          "details": {
+            "from_unique_index": true,
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(offer.17850_17896_1_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "id IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(offer.17850_17896_6_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "genreid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(offer.17850_17896_7_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "conditionid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(offer.17850_17896_8_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "publisherid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(offer.17850_17896_9_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "booktypeid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(offer.17850_17896_11_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "offerstatus IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(offer.17850_17896_13_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "customerid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(offer.17850_17896_14_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "bookprice IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(offer.17850_17896_16_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "createdon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(offer.17850_17896_17_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "updatedon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(offer.17850_17896_18_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "rowversion IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(__migrationhistory.17850_17855_1_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "migrationid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(__migrationhistory.17850_17855_2_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "contextkey IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(__migrationhistory.17850_17855_3_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "model IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(__migrationhistory.17850_17855_4_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "productversion IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(address.17850_17863_1_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "id IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(address.17850_17863_8_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "customerid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(address.17850_17863_9_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "isactive IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(address.17850_17863_11_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "createdon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(address.17850_17863_12_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "updatedon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(address.17850_17863_13_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "rowversion IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(customer.17850_17885_1_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "id IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(customer.17850_17885_10_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "createdon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(customer.17850_17885_11_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "updatedon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(customer.17850_17885_12_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "rowversion IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(book.17850_17874_1_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "id IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(book.17850_17874_6_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "publisherid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(book.17850_17874_7_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "booktypeid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(book.17850_17874_8_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "genreid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(book.17850_17874_9_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "conditionid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(book.17850_17874_12_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "price IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(book.17850_17874_13_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "quantity IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(book.17850_17874_15_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "createdon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(book.17850_17874_16_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "updatedon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(book.17850_17874_17_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "rowversion IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(order.17850_17907_1_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "id IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(order.17850_17907_2_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "customerid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(order.17850_17907_3_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "addressid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(order.17850_17907_4_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "deliverydate IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(order.17850_17907_5_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "orderstatus IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(order.17850_17907_7_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "createdon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(order.17850_17907_8_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "updatedon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(order.17850_17907_9_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "rowversion IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(orderitem.17850_17918_1_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "id IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(orderitem.17850_17918_2_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "orderid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(orderitem.17850_17918_3_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "bookid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(orderitem.17850_17918_4_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "quantity IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(orderitem.17850_17918_6_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "createdon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(orderitem.17850_17918_7_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "updatedon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(orderitem.17850_17918_8_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "rowversion IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(referencedata.17850_17929_1_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "id IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(referencedata.17850_17929_2_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "datatype IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(referencedata.17850_17929_5_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "createdon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(referencedata.17850_17929_6_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "updatedon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(referencedata.17850_17929_7_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "rowversion IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(shoppingcart.17850_17940_1_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "id IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(shoppingcart.17850_17940_4_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "createdon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(shoppingcart.17850_17940_5_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "updatedon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(shoppingcart.17850_17940_6_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "rowversion IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(shoppingcartitem.17850_17951_1_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "id IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(shoppingcartitem.17850_17951_2_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "shoppingcartid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(shoppingcartitem.17850_17951_3_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "bookid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(shoppingcartitem.17850_17951_4_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "quantity IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(shoppingcartitem.17850_17951_5_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "wanttobuy IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(shoppingcartitem.17850_17951_7_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "createdon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(shoppingcartitem.17850_17951_8_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "updatedon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(shoppingcartitem.17850_17951_9_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "rowversion IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(offerstatushistory.17850_17969_1_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "id IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(offerstatushistory.17850_17969_2_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "offerid IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(offerstatushistory.17850_17969_3_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "previousstatus IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(offerstatushistory.17850_17969_4_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "newstatus IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(offerstatushistory.17850_17969_5_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "changedby IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(offerstatushistory.17850_17969_6_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "changedon IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ConstraintValidator",
+          "object_type": "check_constraint",
+          "object_name": "CHK(pg_temp_5.matches.17961_17963_1_not_null)",
+          "status": "PASS",
+          "message": "PostgreSQL-only NOT NULL check constraint \u2014 redundant with the column's NOT NULL attribute",
+          "mssql_value": null,
+          "postgres_value": "id IS NOT NULL",
+          "details": {
+            "reason": "pg_only_not_null",
+            "rule_status": "PASS"
+          }
+        }
+      ]
+    },
+    "IndexValidator": {
+      "validator_name": "IndexValidator",
+      "status": "PASS",
+      "total_checks": 17,
+      "passed": 17,
+      "failed": 0,
+      "warnings": 0,
+      "errors": 0,
+      "results": [
+        {
+          "validator_name": "IndexValidator",
+          "object_type": "index",
+          "object_name": "IDX(address:customerid)",
+          "status": "PASS",
+          "message": "Index matches",
+          "mssql_value": "IX_CustomerId",
+          "postgres_value": "address_ix_customerid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "IndexValidator",
+          "object_type": "index",
+          "object_name": "IDX(book:booktypeid)",
+          "status": "PASS",
+          "message": "Index matches",
+          "mssql_value": "IX_BookTypeId",
+          "postgres_value": "book_ix_booktypeid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "IndexValidator",
+          "object_type": "index",
+          "object_name": "IDX(book:conditionid)",
+          "status": "PASS",
+          "message": "Index matches",
+          "mssql_value": "IX_ConditionId",
+          "postgres_value": "book_ix_conditionid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "IndexValidator",
+          "object_type": "index",
+          "object_name": "IDX(book:genreid)",
+          "status": "PASS",
+          "message": "Index matches",
+          "mssql_value": "IX_GenreId",
+          "postgres_value": "book_ix_genreid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "IndexValidator",
+          "object_type": "index",
+          "object_name": "IDX(book:publisherid)",
+          "status": "PASS",
+          "message": "Index matches",
+          "mssql_value": "IX_PublisherId",
+          "postgres_value": "book_ix_publisherid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "IndexValidator",
+          "object_type": "index",
+          "object_name": "IDX(customer:sub)",
+          "status": "PASS",
+          "message": "Index matches",
+          "mssql_value": "IX_Sub",
+          "postgres_value": "customer_ix_sub",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "IndexValidator",
+          "object_type": "index",
+          "object_name": "IDX(offer:booktypeid)",
+          "status": "PASS",
+          "message": "Index matches",
+          "mssql_value": "IX_BookTypeId",
+          "postgres_value": "offer_ix_booktypeid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "IndexValidator",
+          "object_type": "index",
+          "object_name": "IDX(offer:conditionid)",
+          "status": "PASS",
+          "message": "Index matches",
+          "mssql_value": "IX_ConditionId",
+          "postgres_value": "offer_ix_conditionid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "IndexValidator",
+          "object_type": "index",
+          "object_name": "IDX(offer:customerid)",
+          "status": "PASS",
+          "message": "Index matches",
+          "mssql_value": "IX_CustomerId",
+          "postgres_value": "offer_ix_customerid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "IndexValidator",
+          "object_type": "index",
+          "object_name": "IDX(offer:genreid)",
+          "status": "PASS",
+          "message": "Index matches",
+          "mssql_value": "IX_GenreId",
+          "postgres_value": "offer_ix_genreid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "IndexValidator",
+          "object_type": "index",
+          "object_name": "IDX(offer:publisherid)",
+          "status": "PASS",
+          "message": "Index matches",
+          "mssql_value": "IX_PublisherId",
+          "postgres_value": "offer_ix_publisherid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "IndexValidator",
+          "object_type": "index",
+          "object_name": "IDX(order:addressid)",
+          "status": "PASS",
+          "message": "Index matches",
+          "mssql_value": "IX_AddressId",
+          "postgres_value": "order_ix_addressid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "IndexValidator",
+          "object_type": "index",
+          "object_name": "IDX(order:customerid)",
+          "status": "PASS",
+          "message": "Index matches",
+          "mssql_value": "IX_CustomerId",
+          "postgres_value": "order_ix_customerid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "IndexValidator",
+          "object_type": "index",
+          "object_name": "IDX(orderitem:bookid)",
+          "status": "PASS",
+          "message": "Index matches",
+          "mssql_value": "IX_BookId",
+          "postgres_value": "orderitem_ix_bookid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "IndexValidator",
+          "object_type": "index",
+          "object_name": "IDX(orderitem:orderid)",
+          "status": "PASS",
+          "message": "Index matches",
+          "mssql_value": "IX_OrderId",
+          "postgres_value": "orderitem_ix_orderid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "IndexValidator",
+          "object_type": "index",
+          "object_name": "IDX(shoppingcartitem:bookid)",
+          "status": "PASS",
+          "message": "Index matches",
+          "mssql_value": "IX_BookId",
+          "postgres_value": "shoppingcartitem_ix_bookid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "IndexValidator",
+          "object_type": "index",
+          "object_name": "IDX(shoppingcartitem:shoppingcartid)",
+          "status": "PASS",
+          "message": "Index matches",
+          "mssql_value": "IX_ShoppingCartId",
+          "postgres_value": "shoppingcartitem_ix_shoppingcartid",
+          "details": {
+            "rule_status": "PASS"
+          }
+        }
+      ]
+    },
+    "ViewValidator": {
+      "validator_name": "ViewValidator",
+      "status": "SKIPPED",
+      "total_checks": 0,
+      "passed": 0,
+      "failed": 0,
+      "warnings": 0,
+      "errors": 0,
+      "results": [],
+      "mssql_object_count": 0,
+      "pg_object_count": 0,
+      "extra_pg_count": 0,
+      "not_scored": {
+        "extension_objects": [
+          "public.geography_columns",
+          "public.geometry_columns"
+        ]
+      }
+    },
+    "TriggerValidator": {
+      "validator_name": "TriggerValidator",
+      "status": "PASS",
+      "total_checks": 9,
+      "passed": 9,
+      "failed": 0,
+      "warnings": 0,
+      "errors": 0,
+      "results": [
+        {
+          "validator_name": "TriggerValidator",
+          "object_type": "trigger",
+          "object_name": "TRIGGER(address.trg_address_rowversion)",
+          "status": "PASS",
+          "message": "ROWVERSION emulation trigger (converter-generated); no MSSQL trigger is expected for a rowversion column",
+          "mssql_value": null,
+          "postgres_value": "BEFORE UPDATE",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TriggerValidator",
+          "object_type": "trigger",
+          "object_name": "TRIGGER(book.trg_book_rowversion)",
+          "status": "PASS",
+          "message": "ROWVERSION emulation trigger (converter-generated); no MSSQL trigger is expected for a rowversion column",
+          "mssql_value": null,
+          "postgres_value": "BEFORE UPDATE",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TriggerValidator",
+          "object_type": "trigger",
+          "object_name": "TRIGGER(customer.trg_customer_rowversion)",
+          "status": "PASS",
+          "message": "ROWVERSION emulation trigger (converter-generated); no MSSQL trigger is expected for a rowversion column",
+          "mssql_value": null,
+          "postgres_value": "BEFORE UPDATE",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TriggerValidator",
+          "object_type": "trigger",
+          "object_name": "TRIGGER(offer.trg_offer_rowversion)",
+          "status": "PASS",
+          "message": "ROWVERSION emulation trigger (converter-generated); no MSSQL trigger is expected for a rowversion column",
+          "mssql_value": null,
+          "postgres_value": "BEFORE UPDATE",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TriggerValidator",
+          "object_type": "trigger",
+          "object_name": "TRIGGER(order.trg_order_rowversion)",
+          "status": "PASS",
+          "message": "ROWVERSION emulation trigger (converter-generated); no MSSQL trigger is expected for a rowversion column",
+          "mssql_value": null,
+          "postgres_value": "BEFORE UPDATE",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TriggerValidator",
+          "object_type": "trigger",
+          "object_name": "TRIGGER(orderitem.trg_orderitem_rowversion)",
+          "status": "PASS",
+          "message": "ROWVERSION emulation trigger (converter-generated); no MSSQL trigger is expected for a rowversion column",
+          "mssql_value": null,
+          "postgres_value": "BEFORE UPDATE",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TriggerValidator",
+          "object_type": "trigger",
+          "object_name": "TRIGGER(referencedata.trg_referencedata_rowversion)",
+          "status": "PASS",
+          "message": "ROWVERSION emulation trigger (converter-generated); no MSSQL trigger is expected for a rowversion column",
+          "mssql_value": null,
+          "postgres_value": "BEFORE UPDATE",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TriggerValidator",
+          "object_type": "trigger",
+          "object_name": "TRIGGER(shoppingcart.trg_shoppingcart_rowversion)",
+          "status": "PASS",
+          "message": "ROWVERSION emulation trigger (converter-generated); no MSSQL trigger is expected for a rowversion column",
+          "mssql_value": null,
+          "postgres_value": "BEFORE UPDATE",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TriggerValidator",
+          "object_type": "trigger",
+          "object_name": "TRIGGER(shoppingcartitem.trg_shoppingcartitem_rowversion)",
+          "status": "PASS",
+          "message": "ROWVERSION emulation trigger (converter-generated); no MSSQL trigger is expected for a rowversion column",
+          "mssql_value": null,
+          "postgres_value": "BEFORE UPDATE",
+          "details": {
+            "rule_status": "PASS"
+          }
+        }
+      ],
+      "mssql_object_count": 0,
+      "pg_object_count": 0,
+      "extra_pg_count": 0
+    },
+    "TypeMappingValidator": {
+      "validator_name": "TypeMappingValidator",
+      "status": "PASS",
+      "total_checks": 109,
+      "passed": 109,
+      "failed": 0,
+      "warnings": 0,
+      "errors": 0,
+      "results": [
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "__migrationhistory.migrationid",
+          "status": "PASS",
+          "message": "Type mapping valid (sized -> citext)",
+          "mssql_value": "nvarchar(150)",
+          "postgres_value": "citext",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "__migrationhistory.contextkey",
+          "status": "PASS",
+          "message": "Type mapping valid (sized -> citext)",
+          "mssql_value": "nvarchar(300)",
+          "postgres_value": "citext",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "__migrationhistory.model",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "varbinary(MAX)",
+          "postgres_value": "bytea",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "__migrationhistory.productversion",
+          "status": "PASS",
+          "message": "Type mapping valid (sized -> citext)",
+          "mssql_value": "nvarchar(32)",
+          "postgres_value": "citext",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "address.id",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "address.addressline1",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "address.addressline2",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "address.city",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "address.state",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "address.country",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "address.zipcode",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "address.customerid",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "address.isactive",
+          "status": "PASS",
+          "message": "Type mapping valid with precision(1,0)",
+          "mssql_value": "bit(1,0)",
+          "postgres_value": "numeric(1,0)",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "address.createdby",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "address.createdon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "address.updatedon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "address.rowversion",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "book.id",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "book.name",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "book.author",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "book.year",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "book.isbn",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "book.publisherid",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "book.booktypeid",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "book.genreid",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "book.conditionid",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "book.coverimageurl",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "book.summary",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "book.price",
+          "status": "PASS",
+          "message": "Type mapping valid with precision(18,2)",
+          "mssql_value": "decimal(18,2)",
+          "postgres_value": "numeric(18,2)",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "book.quantity",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "book.createdby",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "book.createdon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "book.updatedon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "book.rowversion",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "customer.id",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "customer.sub",
+          "status": "PASS",
+          "message": "Type mapping valid (sized -> citext)",
+          "mssql_value": "nvarchar(450)",
+          "postgres_value": "citext",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "customer.username",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "customer.firstname",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "customer.lastname",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "customer.email",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "customer.dateofbirth",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "customer.phone",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "customer.createdby",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "customer.createdon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "customer.updatedon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "customer.rowversion",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.id",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.author",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.isbn",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.bookname",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.fronturl",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.genreid",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.conditionid",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.publisherid",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.booktypeid",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.summary",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.offerstatus",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.comment",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.customerid",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.bookprice",
+          "status": "PASS",
+          "message": "Type mapping valid with precision(18,2)",
+          "mssql_value": "decimal(18,2)",
+          "postgres_value": "numeric(18,2)",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.createdby",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.createdon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.updatedon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offer.rowversion",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offerstatushistory.id",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offerstatushistory.offerid",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offerstatushistory.previousstatus",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offerstatushistory.newstatus",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offerstatushistory.changedby",
+          "status": "PASS",
+          "message": "Type mapping valid (sized -> citext)",
+          "mssql_value": "nvarchar(450)",
+          "postgres_value": "citext",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "offerstatushistory.changedon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime2",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "order.id",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "order.customerid",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "order.addressid",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "order.deliverydate",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "order.orderstatus",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "order.createdby",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "order.createdon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "order.updatedon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "order.rowversion",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "orderitem.id",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "orderitem.orderid",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "orderitem.bookid",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "orderitem.quantity",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "orderitem.createdby",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "orderitem.createdon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "orderitem.updatedon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "orderitem.rowversion",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "referencedata.id",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "referencedata.datatype",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "referencedata.text",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "referencedata.createdby",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "referencedata.createdon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "referencedata.updatedon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "referencedata.rowversion",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "shoppingcart.id",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "shoppingcart.correlationid",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "shoppingcart.createdby",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "shoppingcart.createdon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "shoppingcart.updatedon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "shoppingcart.rowversion",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "shoppingcartitem.id",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "shoppingcartitem.shoppingcartid",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "shoppingcartitem.bookid",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "shoppingcartitem.quantity",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "int",
+          "postgres_value": "integer",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "shoppingcartitem.wanttobuy",
+          "status": "PASS",
+          "message": "Type mapping valid with precision(1,0)",
+          "mssql_value": "bit(1,0)",
+          "postgres_value": "numeric(1,0)",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "shoppingcartitem.createdby",
+          "status": "PASS",
+          "message": "Type mapping valid (MAX -> unlimited)",
+          "mssql_value": "nvarchar(MAX)",
+          "postgres_value": "text",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "shoppingcartitem.createdon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "shoppingcartitem.updatedon",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "datetime",
+          "postgres_value": "timestamp without time zone",
+          "details": {
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "TypeMappingValidator",
+          "object_type": "type_mapping",
+          "object_name": "shoppingcartitem.rowversion",
+          "status": "PASS",
+          "message": "Type mapping valid",
+          "mssql_value": "timestamp",
+          "postgres_value": "bigint",
+          "details": {
+            "rule_status": "PASS"
+          }
+        }
+      ]
+    },
+    "ProcedureValidator": {
+      "validator_name": "ProcedureValidator",
+      "status": "PASS",
+      "total_checks": 6,
+      "passed": 6,
+      "failed": 0,
+      "warnings": 0,
+      "errors": 0,
+      "results": [
+        {
+          "validator_name": "ProcedureValidator",
+          "object_type": "routine",
+          "object_name": "PROCEDURE(adjustinventorybatch)",
+          "status": "PASS",
+          "message": "Routine matches (1 params + 1 conversion artifact(s)) | Routine Assessment Agent: body conversion looks correct (PostgreSQL limitations: SET NOCOUNT / SET XACT_ABORT settings omitted (PostgreSQL aborts the transaction on error))",
+          "mssql_value": "dbo.AdjustInventoryBatch (1 params)",
+          "postgres_value": "bob_book_store_dbo.adjustinventorybatch (2 params)",
+          "details": {
+            "Migration_quality": "complete",
+            "Migration_severity": "low",
+            "Migration_summary": "",
+            "convertible": true,
+            "judge_source_sha256": "a15abd91d2fdc970b2a1d9b28749645730c4d72cdf05318b5a3ab8f12fd34b4c",
+            "judge_target_sha256": "ebd4b7d6f888fddb5e305e2f0fd4a67e3837e53afa23f932383b12311f7d0b72",
+            "judge_prompt_sha256": "ed33e42d0585ad0b9eac8c0b5b934916b8c28fcc731912b3ecf9ac5786316db5",
+            "Migration_platform_limitations": [
+              "SET NOCOUNT / SET XACT_ABORT settings omitted (PostgreSQL aborts the transaction on error)"
+            ],
+            "judge_carried": true,
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ProcedureValidator",
+          "object_type": "routine",
+          "object_name": "PROCEDURE(getadmindashboard)",
+          "status": "PASS",
+          "message": "Routine matches (2 params + 2 conversion artifact(s)) | Routine Assessment Agent: body conversion looks correct (PostgreSQL limitations: SET NOCOUNT omitted)",
+          "mssql_value": "dbo.GetAdminDashboard (2 params)",
+          "postgres_value": "bob_book_store_dbo.getadmindashboard (4 params)",
+          "details": {
+            "Migration_quality": "complete",
+            "Migration_severity": "low",
+            "Migration_summary": "",
+            "convertible": true,
+            "judge_source_sha256": "17adf4077d37ddc4a6cd4019d239630c2ce7384151d18fdb87be4011f2a499c3",
+            "judge_target_sha256": "241610ca96b54286268a73a286de6877265de351d5208c2465b3ee000d1da7b6",
+            "judge_prompt_sha256": "ed33e42d0585ad0b9eac8c0b5b934916b8c28fcc731912b3ecf9ac5786316db5",
+            "Migration_platform_limitations": [
+              "SET NOCOUNT omitted"
+            ],
+            "judge_carried": true,
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ProcedureValidator",
+          "object_type": "routine",
+          "object_name": "PROCEDURE(placeorderfromcart)",
+          "status": "PASS",
+          "message": "Routine matches (5 parameters) | Routine Assessment Agent: body conversion looks correct (PostgreSQL limitations: SET NOCOUNT / SET XACT_ABORT settings omitted; UPDLOCK/HOLDLOCK table hints replaced by FOR UPDATE / FOR SHARE row locks)",
+          "mssql_value": "dbo.PlaceOrderFromCart",
+          "postgres_value": "bob_book_store_dbo.placeorderfromcart",
+          "details": {
+            "Migration_quality": "complete",
+            "Migration_severity": "low",
+            "Migration_summary": "",
+            "convertible": true,
+            "judge_source_sha256": "7c8833c09bf90b55893e871dc2f2b1f44c6adc50da82537807fa254f52db5edc",
+            "judge_target_sha256": "052e8288c786d8f35b2f43ed92e3014a9bd75eb945ca9f8ea92244e4c1f1907c",
+            "judge_prompt_sha256": "ed33e42d0585ad0b9eac8c0b5b934916b8c28fcc731912b3ecf9ac5786316db5",
+            "Migration_platform_limitations": [
+              "SET NOCOUNT / SET XACT_ABORT settings omitted",
+              "UPDLOCK/HOLDLOCK table hints replaced by FOR UPDATE / FOR SHARE row locks"
+            ],
+            "judge_carried": true,
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ProcedureValidator",
+          "object_type": "routine",
+          "object_name": "PROCEDURE(searchbooks)",
+          "status": "PASS",
+          "message": "Routine matches (5 parameters) | Routine Assessment Agent: body conversion looks correct (PostgreSQL limitations: SET NOCOUNT omitted)",
+          "mssql_value": "dbo.SearchBooks",
+          "postgres_value": "bob_book_store_dbo.searchbooks",
+          "details": {
+            "Migration_quality": "complete",
+            "Migration_severity": "low",
+            "Migration_summary": "",
+            "convertible": true,
+            "judge_source_sha256": "9bd19f2caa99ca1affb61adc690d05a76bf96cc3978778e38668b1f4aa22d431",
+            "judge_target_sha256": "4eff10dff480a57b22a28b6bfe275ff81d636e04e7f19b74ea1ec98fe2dc44c1",
+            "judge_prompt_sha256": "ed33e42d0585ad0b9eac8c0b5b934916b8c28fcc731912b3ecf9ac5786316db5",
+            "Migration_platform_limitations": [
+              "SET NOCOUNT omitted"
+            ],
+            "judge_carried": true,
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ProcedureValidator",
+          "object_type": "routine",
+          "object_name": "PROCEDURE(updateofferstatus)",
+          "status": "PASS",
+          "message": "Routine matches (4 parameters) | Routine Assessment Agent: body conversion looks correct (PostgreSQL limitations: SET NOCOUNT / SET XACT_ABORT settings omitted)",
+          "mssql_value": "dbo.UpdateOfferStatus",
+          "postgres_value": "bob_book_store_dbo.updateofferstatus",
+          "details": {
+            "Migration_quality": "complete",
+            "Migration_severity": "low",
+            "Migration_summary": "",
+            "convertible": true,
+            "judge_source_sha256": "24138bd04f05e1db73afdb88baf7d70a5c70f128565d0058c470c6635056fac6",
+            "judge_target_sha256": "9a83df79d515209e33edd7dc71aee1d6975dd0a129a7b6625fcbd9658a261565",
+            "judge_prompt_sha256": "ed33e42d0585ad0b9eac8c0b5b934916b8c28fcc731912b3ecf9ac5786316db5",
+            "Migration_platform_limitations": [
+              "SET NOCOUNT / SET XACT_ABORT settings omitted"
+            ],
+            "judge_carried": true,
+            "rule_status": "PASS"
+          }
+        },
+        {
+          "validator_name": "ProcedureValidator",
+          "object_type": "routine",
+          "object_name": "PROCEDURE(adjustinventorybatch)",
+          "status": "PASS",
+          "message": "Parameter(s) [p_adjustments] converted from a Table-Valued Parameter to an array parameter; application callers must pass an array instead of a table-valued parameter",
+          "mssql_value": null,
+          "postgres_value": "bob_book_store_dbo.adjustinventorybatch",
+          "details": {
+            "tvp_array_params": [
+              "p_adjustments"
+            ],
+            "rule_status": "PASS"
+          }
+        }
+      ],
+      "mssql_object_count": 5,
+      "pg_object_count": 5,
+      "extra_pg_count": 0
+    },
+    "FunctionValidator": {
+      "validator_name": "FunctionValidator",
+      "status": "SKIPPED",
+      "total_checks": 0,
+      "passed": 0,
+      "failed": 0,
+      "warnings": 0,
+      "errors": 0,
+      "results": [],
+      "mssql_object_count": 0,
+      "pg_object_count": 0,
+      "extra_pg_count": 9
+    }
+  },
+  "health_score": {
+    "overall_pass_percent": 100.0,
+    "overall_warning_percent": 0.1,
+    "overall_fail_percent": 0.0,
+    "overall_storage_objects_pass_percent": 100.0,
+    "overall_code_objects_pass_percent": 100.0,
+    "category_scores": [
+      {
+        "validator": "TableValidator",
+        "label": "Tables",
+        "weight": 15,
+        "pass_percent": 100.0,
+        "warning_percent": 0.0,
+        "fail_percent": 0.0,
+        "checks": 11,
+        "passed": 11,
+        "passed_in_scope": 11,
+        "warnings": 0,
+        "failed": 0,
+        "mssql_object_count": 11,
+        "pg_object_count": 11,
+        "extra_pg_count": 0,
+        "out_of_scope_count": 0,
+        "out_of_scope_by_schema": {},
+        "normalized_weight": 20.0,
+        "total_mssql": 11,
+        "mssql_not_loaded": 0,
+        "total_mssql_in_file": 11,
+        "total_pg": 11
+      },
+      {
+        "validator": "ColumnValidator",
+        "label": "Columns",
+        "weight": 10,
+        "pass_percent": 100.0,
+        "warning_percent": 0.0,
+        "fail_percent": 0.0,
+        "checks": 109,
+        "passed": 109,
+        "passed_in_scope": 109,
+        "warnings": 0,
+        "failed": 0,
+        "mssql_object_count": null,
+        "pg_object_count": null,
+        "extra_pg_count": null,
+        "out_of_scope_count": 0,
+        "out_of_scope_by_schema": {},
+        "normalized_weight": 13.3,
+        "total_mssql": null,
+        "total_pg": null
+      },
+      {
+        "validator": "ConstraintValidator",
+        "label": "Constraints",
+        "weight": 10,
+        "pass_percent": 99.0,
+        "warning_percent": 1.0,
+        "fail_percent": 0.0,
+        "checks": 104,
+        "passed": 103,
+        "passed_in_scope": 103,
+        "warnings": 1,
+        "failed": 0,
+        "mssql_object_count": null,
+        "pg_object_count": null,
+        "extra_pg_count": null,
+        "out_of_scope_count": 0,
+        "out_of_scope_by_schema": {},
+        "normalized_weight": 13.3,
+        "total_mssql": null,
+        "total_pg": null
+      },
+      {
+        "validator": "IndexValidator",
+        "label": "Indexes",
+        "weight": 10,
+        "pass_percent": 100.0,
+        "warning_percent": 0.0,
+        "fail_percent": 0.0,
+        "checks": 17,
+        "passed": 17,
+        "passed_in_scope": 17,
+        "warnings": 0,
+        "failed": 0,
+        "mssql_object_count": null,
+        "pg_object_count": null,
+        "extra_pg_count": null,
+        "out_of_scope_count": 0,
+        "out_of_scope_by_schema": {},
+        "normalized_weight": 13.3,
+        "total_mssql": 0,
+        "mssql_not_loaded": 0,
+        "total_mssql_in_file": 0,
+        "total_pg": 0
+      },
+      {
+        "validator": "TriggerValidator",
+        "label": "Triggers",
+        "weight": 10,
+        "pass_percent": 100.0,
+        "warning_percent": 0.0,
+        "fail_percent": 0.0,
+        "checks": 9,
+        "passed": 9,
+        "passed_in_scope": 9,
+        "warnings": 0,
+        "failed": 0,
+        "mssql_object_count": 0,
+        "pg_object_count": 0,
+        "extra_pg_count": 0,
+        "out_of_scope_count": 0,
+        "out_of_scope_by_schema": {},
+        "normalized_weight": 13.3,
+        "total_mssql": 0,
+        "mssql_not_loaded": 0,
+        "total_mssql_in_file": 0,
+        "total_pg": 0,
+        "objects_total": 9,
+        "objects_passed": 9,
+        "object_pass_percent": 100.0
+      },
+      {
+        "validator": "TypeMappingValidator",
+        "label": "Type Mappings",
+        "weight": 10,
+        "pass_percent": 100.0,
+        "warning_percent": 0.0,
+        "fail_percent": 0.0,
+        "checks": 109,
+        "passed": 109,
+        "passed_in_scope": 109,
+        "warnings": 0,
+        "failed": 0,
+        "mssql_object_count": null,
+        "pg_object_count": null,
+        "extra_pg_count": null,
+        "out_of_scope_count": 0,
+        "out_of_scope_by_schema": {},
+        "normalized_weight": 13.3,
+        "total_mssql": null,
+        "total_pg": null
+      },
+      {
+        "validator": "ProcedureValidator",
+        "label": "Procedures",
+        "weight": 10,
+        "pass_percent": 100.0,
+        "warning_percent": 0.0,
+        "fail_percent": 0.0,
+        "checks": 6,
+        "passed": 6,
+        "passed_in_scope": 6,
+        "warnings": 0,
+        "failed": 0,
+        "mssql_object_count": 5,
+        "pg_object_count": 5,
+        "extra_pg_count": 0,
+        "out_of_scope_count": 0,
+        "out_of_scope_by_schema": {},
+        "normalized_weight": 13.3,
+        "total_mssql": 5,
+        "mssql_not_loaded": 0,
+        "total_mssql_in_file": 5,
+        "total_pg": 5,
+        "objects_total": 5,
+        "objects_passed": 5,
+        "object_pass_percent": 100.0
+      }
+    ],
+    "transformation_score_table": "| Category | Checks | \ud83d\udfe2 Pass | \ud83d\udfe1 Warning | \ud83d\udd34 Fail |\n|:---------|-------:|:--------|:-----------|:--------|\n| **Overall (weighted)** | | **100.0%** | **0.1%** | **0.0%** |\n| Tables | 11 | 100.0% | 0.0% | 0.0% |\n| Columns | 109 | 100.0% | 0.0% | 0.0% |\n| Constraints | 104 | 99.0% | 1.0% | 0.0% |\n| Indexes | 17 | 100.0% | 0.0% | 0.0% |\n| Triggers | 9 | 100.0% | 0.0% | 0.0% |\n| Type Mappings | 109 | 100.0% | 0.0% | 0.0% |\n| Procedures | 6 | 100.0% | 0.0% | 0.0% |",
+    "status": "computed",
+    "code_objects_total": 14,
+    "code_objects_passed": 14,
+    "code_objects_pass_percent_by_object": 100.0
+  },
+  "skipped_routines": {
+    "count": 0,
+    "names": []
+  },
+  "execution_checks": {
+    "errors": [],
+    "not_executed": [
+      {
+        "object": "bob_book_store_dbo.adjustinventorybatch(IN p_adjustments bob_book_store_dbo.inventoryadjustment[], INOUT p_result_cursor refcursor)",
+        "object_type": "procedure",
+        "reason": "input_rejected",
+        "detail": "Enter between 1 and 100 books with nonzero adjustments."
+      },
+      {
+        "object": "bob_book_store_dbo.updateofferstatus(IN p_offerid integer, IN p_expectedversion bytea, IN p_newstatus integer, IN p_actor character varying)",
+        "object_type": "procedure",
+        "reason": "input_rejected",
+        "detail": "The offer changed or that status is unavailable. Refresh and try again."
+      }
+    ],
+    "counts": {
+      "tables": 11,
+      "routines": 5,
+      "event_triggers": 0,
+      "executed": 14,
+      "errors": 0,
+      "not_executed": 2
+    }
+  }
+}

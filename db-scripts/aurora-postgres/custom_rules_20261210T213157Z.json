@@ -1,0 +1,245 @@
+{
+  "extensions": {
+    "base_extensions": [
+      "citext",
+      "uuid-ossp",
+      "pgcrypto",
+      "postgis"
+    ],
+    "additional_extensions": []
+  },
+  "type_mappings": [
+    {
+      "rule-id": "int",
+      "rule-name": "",
+      "source-type": "INT",
+      "target-type": "INTEGER",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "bigint",
+      "rule-name": "",
+      "source-type": "BIGINT",
+      "target-type": "BIGINT",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "smallint",
+      "rule-name": "",
+      "source-type": "SMALLINT",
+      "target-type": "SMALLINT",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "tinyint",
+      "rule-name": "",
+      "source-type": "TINYINT",
+      "target-type": "SMALLINT",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "utinyint",
+      "rule-name": "",
+      "source-type": "UTINYINT",
+      "target-type": "SMALLINT",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "bit",
+      "rule-name": "",
+      "source-type": "BIT",
+      "target-type": "NUMERIC(1,0)",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "money",
+      "rule-name": "",
+      "source-type": "MONEY",
+      "target-type": "NUMERIC(19,4)",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "smallmoney",
+      "rule-name": "",
+      "source-type": "SMALLMONEY",
+      "target-type": "NUMERIC(10,4)",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "float",
+      "rule-name": "",
+      "source-type": "FLOAT",
+      "target-type": "DOUBLE PRECISION",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "real",
+      "rule-name": "",
+      "source-type": "REAL",
+      "target-type": "REAL",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "datetime",
+      "rule-name": "",
+      "source-type": "DATETIME",
+      "target-type": "TIMESTAMP(3)",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "smalldatetime",
+      "rule-name": "",
+      "source-type": "SMALLDATETIME",
+      "target-type": "TIMESTAMP(0)",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "date",
+      "rule-name": "",
+      "source-type": "DATE",
+      "target-type": "DATE",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "time",
+      "rule-name": "",
+      "source-type": "TIME",
+      "target-type": "TIME",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "nvarchar",
+      "rule-name": "",
+      "source-type": "NVARCHAR",
+      "target-type": "VARCHAR",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "nchar",
+      "rule-name": "",
+      "source-type": "NCHAR",
+      "target-type": "CHAR",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "ntext",
+      "rule-name": "",
+      "source-type": "NTEXT",
+      "target-type": "TEXT",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "text",
+      "rule-name": "",
+      "source-type": "TEXT",
+      "target-type": "TEXT",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "sysname",
+      "rule-name": "",
+      "source-type": "SYSNAME",
+      "target-type": "VARCHAR(128)",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "image",
+      "rule-name": "",
+      "source-type": "IMAGE",
+      "target-type": "BYTEA",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "uniqueidentifier",
+      "rule-name": "",
+      "source-type": "UNIQUEIDENTIFIER",
+      "target-type": "UUID",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "xml",
+      "rule-name": "",
+      "source-type": "XML",
+      "target-type": "XML",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "sql_variant",
+      "rule-name": "",
+      "source-type": "SQL_VARIANT",
+      "target-type": "JSONB",
+      "precision": null,
+      "scale": null
+    },
+    {
+      "rule-id": "hierarchyid",
+      "rule-name": "",
+      "source-type": "HIERARCHYID",
+      "target-type": "TEXT",
+      "precision": null,
+      "scale": null
+    }
+  ],
+  "naming": {
+    "casing": "lowercase",
+    "schema_mappings": {
+      "dbo": "bob_book_store_dbo"
+    },
+    "strip_schema_prefixes": [
+      "bob_book_store_"
+    ],
+    "identifier-conventions": {
+      "param-prefix": "p_",
+      "var-prefix": "v_",
+      "temp-table-prefix": "temp_",
+      "unquoted-lowercase": true
+    },
+    "index-abbreviations": [],
+    "multi-db-schema-suffix": "dbo"
+  },
+  "object-handling": {
+    "identity-strategy": "by_default",
+    "procedure-result-strategy": "refcursor"
+  },
+  "native-builtins": [],
+  "function-mappings": [],
+  "pattern-conversions": {
+    "for-xml-to-string-agg": true,
+    "xml-methods-to-xpath": true,
+    "output-to-returning": true,
+    "try-catch-to-exception": true,
+    "strip-explicit-tx-in-handlers": true,
+    "pivot-to-conditional-agg": true,
+    "exception-table": "common.tbl_exceptiondetails",
+    "cross-db-strategy": "consolidate"
+  },
+  "process-output": {
+    "deterministic-output": true,
+    "phased-by-dependency": true,
+    "phased-by-application": false,
+    "emit-html-test-report": true,
+    "customer-precedence": true
+  }
+}

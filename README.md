@@ -21,7 +21,11 @@ Make Classic demo changes in `app/` on `main`. Keep the AWS Transform result in 
 
 For each new conversion, record the Classic commit SHA you submit to AWS Transform. Commit the generated result separately from deployment or compatibility fixes, then tag the revision after verifying both sites. This gives every demo version an exact Classic input and a deployable .NET 10 commit.
 
-The [companion deployment](deploy/net10/README.md) runs the .NET 10 site on port `8081` alongside Classic on port `8080`. Both use the same `BookStoreClassic` SQL Server database. The Classic deployment supplies the schema and stored procedures.
+The [Linux CloudFormation deployment](deploy/net10/linux/README.md) runs the .NET 10 site on a private Amazon Linux 2023 instance on port `8081`. Classic runs on Windows on port `8080`. Both use the same `BookStoreClassic` SQL Server database, schema, and stored procedures. The [Windows IIS deployment](deploy/net10/README.md) is also available.
+
+## Step 2: Prepare Aurora PostgreSQL
+
+The [Aurora PostgreSQL companion stack](deploy/aurora/README.md) provisions a private `bookstore` database and applies the AWS Transform schema. The deployment guide shows how to open a TLS-verified Session Manager tunnel and check the schema before deploying the PostgreSQL version of the .NET 10 app.
 
 ## Prerequisites
 To run and debug the application locally you need the following:

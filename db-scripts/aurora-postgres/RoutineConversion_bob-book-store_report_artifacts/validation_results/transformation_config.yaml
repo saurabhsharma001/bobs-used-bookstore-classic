@@ -1,0 +1,187 @@
+casing_preference: lowercase
+custom_type_mappings:
+  bigint:
+  - bigint
+  bit:
+  - numeric(1,0)
+  char:
+  - citext
+  cursor:
+  - refcursor
+  date:
+  - date
+  datetime:
+  - timestamp(3)
+  float:
+  - double precision
+  geography:
+  - geography
+  geometry:
+  - geometry
+  hierarchyid:
+  - text
+  - citext
+  image:
+  - bytea
+  int:
+  - integer
+  money:
+  - numeric(19,4)
+  nchar:
+  - char
+  - citext
+  ntext:
+  - text
+  - citext
+  nvarchar:
+  - varchar
+  - citext
+  real:
+  - real
+  smalldatetime:
+  - timestamp(0)
+  smallint:
+  - smallint
+  smallmoney:
+  - numeric(10,4)
+  sql_variant:
+  - jsonb
+  sysname:
+  - varchar(128)
+  text:
+  - text
+  - citext
+  time:
+  - time
+  tinyint:
+  - smallint
+  uniqueidentifier:
+  - uuid
+  utinyint:
+  - smallint
+  varchar:
+  - citext
+  xml:
+  - xml
+declined_routines: {}
+execution_test:
+  enabled: true
+postgresql_base_extensions:
+- citext
+- uuid-ossp
+- pgcrypto
+- postgis
+postgresql_column_renames: {}
+postgresql_docker_image: postgis/postgis:17-3.5
+postgresql_extensions:
+- citext
+- uuid-ossp
+- pgcrypto
+- postgis
+postgresql_helper_functions:
+- isjson
+- isnumeric
+- isdate
+- try_cast_dt
+- uuidv7_compat
+- atx_required_argument
+- atx_raiserror_format
+- atx_throw_message
+- atx_parsename
+- atx_checksum
+- atx_checksum_add_int
+- atx_checksum_add_smallint
+- atx_checksum_add_bigint
+- atx_checksum_value
+- atx_publish_caller_error
+- atx_restore_caller_error
+- atx_caller_error
+- atx_datalength
+- atx_datalength_bytes
+- atx_datalength_utf16
+- atx_utf16le
+- atx_hashbytes_utf16
+- atx_log10
+- atx_todatetimeoffset
+- atx_todatetimeoffset_minutes
+- atx_try_to_timestamp
+- atx_try_cast_text
+- atx_str
+- atx_object_id
+- atx_object_id_of_type
+- atx_col_length
+- atx_ident_current
+- atx_scope_identity
+- atx_is_member
+- atx_sys_objects
+- atx_sys_tables
+- atx_sys_views
+- atx_sys_procedures
+- atx_sys_columns
+- atx_sys_types
+- atx_sys_indexes
+- atx_sys_schemas
+- atx_sysobjects
+- atx_syscolumns
+- atx_json_value
+- atx_json_query
+postgresql_schema_mappings:
+  dbo: bob_book_store_dbo
+postgresql_schema_prefixes:
+- bob_book_store_
+primary_database: bob-book-store
+prior_judge_verdicts:
+- Migration_platform_limitations:
+  - SET NOCOUNT / SET XACT_ABORT settings omitted (PostgreSQL aborts the transaction
+    on error)
+  Migration_quality: complete
+  Migration_severity: low
+  Migration_summary: ''
+  convertible: true
+  prompt_sha256: ed33e42d0585ad0b9eac8c0b5b934916b8c28fcc731912b3ecf9ac5786316db5
+  routine: PROCEDURE(adjustinventorybatch)
+  source_sha256: a15abd91d2fdc970b2a1d9b28749645730c4d72cdf05318b5a3ab8f12fd34b4c
+  target_sha256: ebd4b7d6f888fddb5e305e2f0fd4a67e3837e53afa23f932383b12311f7d0b72
+- Migration_platform_limitations:
+  - SET NOCOUNT omitted
+  Migration_quality: complete
+  Migration_severity: low
+  Migration_summary: ''
+  convertible: true
+  prompt_sha256: ed33e42d0585ad0b9eac8c0b5b934916b8c28fcc731912b3ecf9ac5786316db5
+  routine: PROCEDURE(getadmindashboard)
+  source_sha256: 17adf4077d37ddc4a6cd4019d239630c2ce7384151d18fdb87be4011f2a499c3
+  target_sha256: 241610ca96b54286268a73a286de6877265de351d5208c2465b3ee000d1da7b6
+- Migration_platform_limitations:
+  - SET NOCOUNT / SET XACT_ABORT settings omitted
+  - UPDLOCK/HOLDLOCK table hints replaced by FOR UPDATE / FOR SHARE row locks
+  Migration_quality: complete
+  Migration_severity: low
+  Migration_summary: ''
+  convertible: true
+  prompt_sha256: ed33e42d0585ad0b9eac8c0b5b934916b8c28fcc731912b3ecf9ac5786316db5
+  routine: PROCEDURE(placeorderfromcart)
+  source_sha256: 7c8833c09bf90b55893e871dc2f2b1f44c6adc50da82537807fa254f52db5edc
+  target_sha256: 052e8288c786d8f35b2f43ed92e3014a9bd75eb945ca9f8ea92244e4c1f1907c
+- Migration_platform_limitations:
+  - SET NOCOUNT omitted
+  Migration_quality: complete
+  Migration_severity: low
+  Migration_summary: ''
+  convertible: true
+  prompt_sha256: ed33e42d0585ad0b9eac8c0b5b934916b8c28fcc731912b3ecf9ac5786316db5
+  routine: PROCEDURE(searchbooks)
+  source_sha256: 9bd19f2caa99ca1affb61adc690d05a76bf96cc3978778e38668b1f4aa22d431
+  target_sha256: 4eff10dff480a57b22a28b6bfe275ff81d636e04e7f19b74ea1ec98fe2dc44c1
+- Migration_platform_limitations:
+  - SET NOCOUNT / SET XACT_ABORT settings omitted
+  Migration_quality: complete
+  Migration_severity: low
+  Migration_summary: ''
+  convertible: true
+  prompt_sha256: ed33e42d0585ad0b9eac8c0b5b934916b8c28fcc731912b3ecf9ac5786316db5
+  routine: PROCEDURE(updateofferstatus)
+  source_sha256: 24138bd04f05e1db73afdb88baf7d70a5c70f128565d0058c470c6635056fac6
+  target_sha256: 9a83df79d515209e33edd7dc71aee1d6975dd0a129a7b6625fcbd9658a261565
+procedure_result_strategy: refcursor
+promoted_routines: []

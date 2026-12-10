@@ -1,0 +1,196 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Private Aurora PostgreSQL target for the bookstore migration demo
+
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: VPC of the Classic bookstore host
+  BookstoreHostSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+    Description: Security group of the existing bookstore host and Session Manager tunnel target
+  DatabaseAvailabilityZoneA:
+    Type: AWS::EC2::AvailabilityZone::Name
+  DatabaseAvailabilityZoneB:
+    Type: AWS::EC2::AvailabilityZone::Name
+  DatabaseSubnetCidrA:
+    Type: String
+    Default: 10.172.0.128/26
+  DatabaseSubnetCidrB:
+    Type: String
+    Default: 10.172.0.192/26
+  EngineVersion:
+    Type: String
+    AllowedPattern: '16\.[0-9]+'
+    Description: Aurora PostgreSQL 16 minor version with Serverless v2 auto-pause support
+
+Rules:
+  SeparateAvailabilityZones:
+    Assertions:
+      - Assert: !Not [!Equals [!Ref DatabaseAvailabilityZoneA, !Ref DatabaseAvailabilityZoneB]]
+        AssertDescription: Aurora requires database subnets in distinct Availability Zones.
+
+Resources:
+  DatabaseSubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VpcId
+      AvailabilityZone: !Ref DatabaseAvailabilityZoneA
+      CidrBlock: !Ref DatabaseSubnetCidrA
+      MapPublicIpOnLaunch: false
+      Tags: [{Key: Name, Value: !Sub '${AWS::StackName}-db-a'}]
+  DatabaseSubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VpcId
+      AvailabilityZone: !Ref DatabaseAvailabilityZoneB
+      CidrBlock: !Ref DatabaseSubnetCidrB
+      MapPublicIpOnLaunch: false
+      Tags: [{Key: Name, Value: !Sub '${AWS::StackName}-db-b'}]
+  DatabaseRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref VpcId
+      Tags: [{Key: Name, Value: !Sub '${AWS::StackName}-isolated'}]
+  DatabaseSubnetRouteA:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref DatabaseSubnetA
+      RouteTableId: !Ref DatabaseRouteTable
+  DatabaseSubnetRouteB:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref DatabaseSubnetB
+      RouteTableId: !Ref DatabaseRouteTable
+  DatabaseSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    DependsOn: [DatabaseSubnetRouteA, DatabaseSubnetRouteB]
+    Properties:
+      DBSubnetGroupDescription: Isolated bookstore database subnets
+      SubnetIds: [!Ref DatabaseSubnetA, !Ref DatabaseSubnetB]
+  DatabaseSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: PostgreSQL from the bookstore host only
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - Description: PostgreSQL from the bookstore host and its Session Manager tunnels
+          IpProtocol: tcp
+          FromPort: 5432
+          ToPort: 5432
+          SourceSecurityGroupId: !Ref BookstoreHostSecurityGroupId
+  BookstoreHostPostgreSQLEgress:
+    Type: AWS::EC2::SecurityGroupEgress
+    Properties:
+      GroupId: !Ref BookstoreHostSecurityGroupId
+      Description: PostgreSQL to the bookstore Aurora cluster
+      IpProtocol: tcp
+      FromPort: 5432
+      ToPort: 5432
+      DestinationSecurityGroupId: !GetAtt DatabaseSecurityGroup.GroupId
+  ClusterParameters:
+    Type: AWS::RDS::DBClusterParameterGroup
+    Properties:
+      Description: Require TLS for Aurora PostgreSQL connections
+      Family: aurora-postgresql16
+      Parameters:
+        rds.force_ssl: '1'
+  Cluster:
+    Type: AWS::RDS::DBCluster
+    DeletionPolicy: Snapshot
+    UpdateReplacePolicy: Snapshot
+    Properties:
+      Engine: aurora-postgresql
+      EngineMode: provisioned
+      EngineVersion: !Ref EngineVersion
+      EngineLifecycleSupport: open-source-rds-extended-support-disabled
+      EnableHttpEndpoint: true
+      DBClusterParameterGroupName: !Ref ClusterParameters
+      DBSubnetGroupName: !Ref DatabaseSubnetGroup
+      VpcSecurityGroupIds: [!GetAtt DatabaseSecurityGroup.GroupId]
+      Port: 5432
+      DatabaseName: bookstore
+      MasterUsername: bookstore_admin
+      ManageMasterUserPassword: true
+      StorageEncrypted: true
+      BackupRetentionPeriod: 7
+      CopyTagsToSnapshot: true
+      ServerlessV2ScalingConfiguration:
+        MinCapacity: 0
+        MaxCapacity: 2
+        SecondsUntilAutoPause: 900
+  Writer:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      Engine: aurora-postgresql
+      DBClusterIdentifier: !Ref Cluster
+      DBInstanceClass: db.serverless
+      AvailabilityZone: !Ref DatabaseAvailabilityZoneA
+      PubliclyAccessible: false
+      AutoMinorVersionUpgrade: true
+
+  SchemaBootstrapLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-schema-bootstrap'
+      RetentionInDays: 14
+  SchemaBootstrapRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: ApplyBookstoreSchema
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: rds-data:ExecuteStatement
+                Resource: !GetAtt Cluster.DBClusterArn
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !GetAtt Cluster.MasterUserSecret.SecretArn
+              - Effect: Allow
+                Action: ['logs:CreateLogStream', 'logs:PutLogEvents']
+                Resource: !GetAtt SchemaBootstrapLogs.Arn
+  SchemaBootstrapFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Role: !GetAtt SchemaBootstrapRole.Arn
+      Runtime: python3.13
+      Handler: index.handler
+      Timeout: 200
+      LoggingConfig:
+        LogGroup: !Ref SchemaBootstrapLogs
+      Code:
+        ZipFile: |
+          # SCHEMA_BOOTSTRAP_CODE
+  SchemaBootstrap:
+    Type: Custom::BookstoreSchema
+    DependsOn: Writer
+    Properties:
+      ServiceToken: !GetAtt SchemaBootstrapFunction.Arn
+      ServiceTimeout: 260
+      ClusterArn: !GetAtt Cluster.DBClusterArn
+      SecretArn: !GetAtt Cluster.MasterUserSecret.SecretArn
+      DatabaseName: bookstore
+      SchemaSha256: 'SCHEMA_SHA256_VALUE'
+
+Outputs:
+  WriterEndpoint:
+    Value: !GetAtt Cluster.Endpoint.Address
+  DatabasePort:
+    Value: !GetAtt Cluster.Endpoint.Port
+  DatabaseName:
+    Value: bookstore
+  MasterSecretArn:
+    Description: RDS-managed Secrets Manager secret for database administration
+    Value: !GetAtt Cluster.MasterUserSecret.SecretArn
+  ClusterIdentifier:
+    Value: !Ref Cluster
+  SchemaSha256:
+    Description: SHA-256 of the installed AWS Transform SQL
+    Value: !GetAtt SchemaBootstrap.SchemaSha256
