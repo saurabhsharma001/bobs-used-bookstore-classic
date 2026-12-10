@@ -13,6 +13,16 @@ The CloudFormation stack creates a dedicated VPC and a private Windows EC2 insta
 
 The [editable draw.io architecture diagram](deploy/classic/bookstore-architecture.drawio) shows the VPC layout and access path. Follow the [cleanup instructions](deploy/classic/README.md#remove-the-demo) when you finish.
 
+Use the [Windows workstation stack](deploy/workstation/README.md) to add a private Visual Studio development machine in the same VPC.
+
+## Step 1: Run the .NET 10 app against SQL Server
+
+Make Classic demo changes in `app/` on `main`. Keep the AWS Transform result in `app-net10/` on `transform/net10` alongside the Classic source used for that conversion. Publish `app-net10/Bookstore.Web/Bookstore.Web.csproj` from the full checkout because the data project embeds a SQL script from `db-scripts/`.
+
+For each new conversion, record the Classic commit SHA you submit to AWS Transform. Commit the generated result separately from deployment or compatibility fixes, then tag the revision after verifying both sites. This gives every demo version an exact Classic input and a deployable .NET 10 commit.
+
+The [companion deployment](deploy/net10/README.md) runs the .NET 10 site on port `8081` alongside Classic on port `8080`. Both use the same `BookStoreClassic` SQL Server database. The Classic deployment supplies the schema and stored procedures.
+
 ## Prerequisites
 To run and debug the application locally you need the following:
 * A Windows-based development environment

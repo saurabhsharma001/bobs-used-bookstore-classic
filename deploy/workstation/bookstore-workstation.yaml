@@ -1,0 +1,185 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Private Windows development workstation for the bookstore demo
+
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: VPC containing the private workstation subnet
+  SubnetId:
+    Type: AWS::EC2::Subnet::Id
+    Description: Private subnet with outbound connectivity through a NAT gateway
+  InstanceType:
+    Type: String
+    Default: m7i.xlarge
+    Description: x86-64 EC2 instance type available in the selected subnet's Availability Zone
+  WindowsAmi:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-windows-latest/Windows_Server-2022-English-Full-Base
+
+Resources:
+  WorkstationSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      VpcId: !Ref VpcId
+      GroupDescription: HTTPS egress for Systems Manager and workstation downloads
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-workstation'
+
+  WorkstationRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub 'arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore'
+
+  WorkstationProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+        - !Ref WorkstationRole
+
+  WorkstationKeyPair:
+    Type: AWS::EC2::KeyPair
+    Properties:
+      KeyName: !Sub '${AWS::StackName}-rdp'
+      KeyType: rsa
+      KeyFormat: pem
+
+  WorkstationLaunchTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateData:
+        MetadataOptions:
+          HttpEndpoint: enabled
+          HttpTokens: required
+          HttpPutResponseHopLimit: 1
+
+  Workstation:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref WindowsAmi
+      InstanceType: !Ref InstanceType
+      IamInstanceProfile: !Ref WorkstationProfile
+      KeyName: !Ref WorkstationKeyPair
+      LaunchTemplate:
+        LaunchTemplateId: !Ref WorkstationLaunchTemplate
+        Version: !GetAtt WorkstationLaunchTemplate.LatestVersionNumber
+      NetworkInterfaces:
+        - DeviceIndex: '0'
+          AssociatePublicIpAddress: false
+          DeleteOnTermination: true
+          GroupSet:
+            - !Ref WorkstationSecurityGroup
+          SubnetId: !Ref SubnetId
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs:
+            Encrypted: true
+            VolumeType: gp3
+            VolumeSize: 120
+            DeleteOnTermination: true
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-workstation'
+
+  VisualStudioSigningCertificate:
+    Type: AWS::SSM::Association
+    Properties:
+      Name: AWS-RunPowerShellScript
+      Targets:
+        - Key: InstanceIds
+          Values:
+            - !Ref Workstation
+      WaitForSuccessTimeoutSeconds: 600
+      Parameters:
+        executionTimeout: ['120']
+        commands:
+          - |
+            $ErrorActionPreference = 'Stop'
+            # Public Microsoft Windows Code Signing PCA 2024 DER certificate.
+            # https://www.microsoft.com/pkiops/certs/Microsoft%20Windows%20Code%20Signing%20PCA%202024.crt
+            $encodedCertificate = @'
+              MIIGvTCCBKWgAwIBAgITMwAAABxIn4HfobC3dwAAAAAAHDANBgkqhkiG9w0BAQwFADCBiDELMAkG
+              A1UEBhMCVVMxEzARBgNVBAgTCldhc2hpbmd0b24xEDAOBgNVBAcTB1JlZG1vbmQxHjAcBgNVBAoT
+              FU1pY3Jvc29mdCBDb3Jwb3JhdGlvbjEyMDAGA1UEAxMpTWljcm9zb2Z0IFJvb3QgQ2VydGlmaWNh
+              dGUgQXV0aG9yaXR5IDIwMTAwHhcNMjQwODA4MjEzNjIzWhcNMzUwNjIzMjIwNDAxWjBfMQswCQYD
+              VQQGEwJVUzEeMBwGA1UEChMVTWljcm9zb2Z0IENvcnBvcmF0aW9uMTAwLgYDVQQDEydNaWNyb3Nv
+              ZnQgV2luZG93cyBDb2RlIFNpZ25pbmcgUENBIDIwMjQwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAw
+              ggIKAoICAQCafWt9J8F2Ki6u49U0/8wrbe78VPggo/uwZIn0vwdoFyhlOzlfUl0SRj9chbOaeo6b
+              GIuHGMxeegFdABJphI1fME9pbz1OQYTd8Fd9B6mDyGBI+T91l39JFw/X741H9RgLVxK4ifMOwCzW
+              lRJvUbOHjwNGbGB2gm1OZAVCUA17++oWnznEIHRQgNyN82LX819rzsMfO7gzmgrsijkWYofXN803
+              /kywuUGC8oVTAZw1xBwzq72sPdg0siKqXYEVqbn86gxctXoFY5KF2YW/vaWfYXlMzV014TqF83sY
+              emMwC+H5QVpvgXNYUMhEnpxLwSc51ftubt4e+444DFGOOPll0OLvanXQ3v1OUngGikb74m5ouM+0
+              EaS72bJWtAj4jlBs9NA6ObH5AtBMJbEs3zN/vAPa7MhVToFg1T87ffDiT9hKGhDqvBhPRgqDdou/
+              +AthQsH39QUgkyVmTtVnK9jLXiROlMRlfooQPJzedWDyg9nWBqHsK170cwv9R6FHkr5WX9Jn/Rhx
+              Lb75GyVUUaOjwX9JnebfO1W9ZjP3yKdXsqcmsZl5IKXAcLspbDqtpElTiecAT6GhLLCZHjHCpxLr
+              rvvlCnQx5UtA7bGIzdEJzrnL03UrHb4cyjkoyRd11aq/X9gveOS10+a8SiB1CBAwXDWFOgSgwx+q
+              36SjjgkopQIDAQABo4IBRjCCAUIwDgYDVR0PAQH/BAQDAgGGMBAGCSsGAQQBgjcVAQQDAgEAMB0G
+              A1UdDgQWBBQegt8O14yz1wI0gw7aq61lua+47DAZBgkrBgEEAYI3FAIEDB4KAFMAdQBiAEMAQTAP
+              BgNVHRMBAf8EBTADAQH/MB8GA1UdIwQYMBaAFNX2VsuP6KJcYmjRPZSQW9fOmhjEMFYGA1UdHwRP
+              ME0wS6BJoEeGRWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS9wa2kvY3JsL3Byb2R1Y3RzL01pY1Jv
+              b0NlckF1dF8yMDEwLTA2LTIzLmNybDBaBggrBgEFBQcBAQROMEwwSgYIKwYBBQUHMAKGPmh0dHA6
+              Ly93d3cubWljcm9zb2Z0LmNvbS9wa2kvY2VydHMvTWljUm9vQ2VyQXV0XzIwMTAtMDYtMjMuY3J0
+              MA0GCSqGSIb3DQEBDAUAA4ICAQBDX/jfP7vplIw7XPW7aAOdkQXNF1Q0gTEATKsbueoVxwcLnLVF
+              rNVwagwzCBQh7vXOmP1BfkzfBCII57owKSmJhz+H+BDNwEUppc66ReaMzicdAQORVL9Y5qXX/9mW
+              6qbwsZcb/xtUeCo60ppqjx87OooMN2+0U24+wcSEvHziJMGFkIQdny45YPtx0qwxjxSIaSCVlWpj
+              CEe2u9jhqJ43X+Oa7KcKiB7sp2VOGr8va7gf0YYW8JvnzG/ATHnCGk5pKIcfxGWeRjVnDeqE2Ftx
+              tgTNwd2M51pJfbeLIT+tHzLnvtpLHRxlkhPBFU3UphlHY9I61HOOpRlRSSEhd/zMXMZ5TXj9Socq
+              /mc0+BLbPyO5rn6Wi5y2pczEdsyLoRjgFlrMHrG47Rc5FVBYA0dklvdNyNFypWzxAOqvHqRxifa6
+              MYfOZ7BCnATVMOEnKevCgqkqRQWiosldbJHfpfFOdFjXjzG/Qc89DnwEmpfL+bEBvg1tNZDfiPkS
+              lCGzOSOdMCY4h8pkBTQ7G6GxcfSPeZghBD1O31Gd1U/xzlFW5Jl+5bSAv3kALuRjvH7vnHhEzMm7
+              26MVDOHWDQvj86KFMX5gtA7ikcAdtW1/fmnLiAZMSJuBHdztfcNVS6AO1DTlLie8+jUNlv/qu3J3
+              zj5dkFS+KpYAm5VE9r5kKZZVdw==
+            '@
+            $bytes = [Convert]::FromBase64String($encodedCertificate)
+            $sha256 = [Security.Cryptography.SHA256]::Create()
+            try {
+              $hash = [BitConverter]::ToString($sha256.ComputeHash($bytes)).Replace('-', '')
+            } finally {
+              $sha256.Dispose()
+            }
+            if ($hash -ne 'FE229EFC927F6D77B738896752A21803A59736BAA17BF5BE9A50C72E219CBCD2') {
+              throw 'Microsoft intermediate certificate SHA-256 mismatch.'
+            }
+
+            $certificate = [Security.Cryptography.X509Certificates.X509Certificate2]::new($bytes)
+            $certificatePath = "Cert:\LocalMachine\CA\$($certificate.Thumbprint)"
+            if (Test-Path -LiteralPath $certificatePath) {
+              Write-Output 'Microsoft Windows Code Signing PCA 2024 is already installed.'
+              return
+            }
+
+            $store = [Security.Cryptography.X509Certificates.X509Store]::new('CA', 'LocalMachine')
+            try {
+              $store.Open('ReadWrite')
+              $store.Add($certificate)
+            } finally {
+              $store.Close()
+            }
+            if (-not (Test-Path -LiteralPath $certificatePath)) {
+              throw 'The Microsoft signing intermediate was not found after import.'
+            }
+            Write-Output 'Installed Microsoft Windows Code Signing PCA 2024.'
+
+Outputs:
+  InstanceId:
+    Description: Target instance for Systems Manager
+    Value: !Ref Workstation
+  WindowsPrivateKeyParameter:
+    Description: Parameter Store path used to retrieve the initial Windows sign-in key
+    Value: !Sub '/ec2/keypair/${WorkstationKeyPair.KeyPairId}'
+  SigningCertificateAssociationId:
+    Description: Systems Manager association that installs the Visual Studio signing intermediate
+    Value: !Ref VisualStudioSigningCertificate

@@ -1,0 +1,30 @@
+@model List<Bookstore.Data.StockChange>
+@{ ViewData["Title"] = "Adjust Stock"; }
+
+<div class="card m-3">
+    <div class="card-header">Adjust stock</div>
+    <div class="card-body">
+        <p>Enter a book ID and quantity change per line. For example, <code>4, -2</code> removes two copies of book #4.</p>
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <label for="adjustments" class="form-label">Stock adjustments</label>
+            @Html.TextArea("adjustments", null, 7, 40, new { @class = "form-control", maxlength = "4096" })
+            @Html.ValidationMessage("adjustments", new { @class = "text-danger" })
+            <button type="submit" class="btn btn-primary mt-3">Apply adjustments</button>
+            @Html.ActionLink("Back to inventory", "Index", routeValues: null, htmlAttributes: new { @class = "btn btn-link mt-3" })
+        }
+        @if (Model.Count > 0)
+        {
+            <table class="table mt-3">
+                <thead><tr><th>Book ID</th><th>Previous stock</th><th>New stock</th></tr></thead>
+                <tbody>
+                    @foreach (var change in Model)
+                    {
+                        <tr><td>@change.BookId</td><td>@change.PreviousQuantity</td><td>@change.NewQuantity</td></tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
