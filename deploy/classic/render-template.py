@@ -11,7 +11,7 @@ marker = '    # INCLUDE_SMOKE_CHECKS'
 if installer.count(marker) != 1:
     raise ValueError('Expected exactly one smoke-check insertion point')
 installer = installer.replace(marker, indent(smoke_checks, '    '))
-revision = sha256(installer.encode()).hexdigest()[:12]
+revision = sha256((installer + Path(__file__).read_text()).encode()).hexdigest()[:12]
 document = f'InstallDocument{revision}'
 resources, outputs = infrastructure.split('\nOutputs:\n')
 print(resources)
@@ -24,6 +24,16 @@ print(f'''  {document}:
         schemaVersion: '2.2'
         description: Install and check Classic bookstore on Windows
         parameters:
+          sourceRepository:
+            type: String
+            default: aws-samples/bobs-used-bookstore-classic
+            allowedPattern: '[a-zA-Z0-9-]+/[a-zA-Z0-9._-]+'
+            interpolationType: ENV_VAR
+          sourceCommit:
+            type: String
+            default: 5c7c0ae30ac892f8a698eeab222d422f1eabcaca
+            allowedPattern: '[0-9a-fA-F]{{40}}'
+            interpolationType: ENV_VAR
           installMicrosoftIntermediate:
             type: String
             default: 'false'
@@ -42,6 +52,8 @@ print(f'''  InstallAssociation:
     Properties:
       Name: !Ref {document}
       Parameters:
+        sourceRepository: [!Ref SourceRepository]
+        sourceCommit: [!Ref SourceCommit]
         installMicrosoftIntermediate: [!Ref InstallMicrosoftIntermediate]
       Targets:
         - Key: InstanceIds

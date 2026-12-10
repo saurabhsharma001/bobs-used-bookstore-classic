@@ -84,6 +84,8 @@
                     <td>@offer.OfferStatus.GetDescription()</td>
                     <td>
                         <form method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="rowVersion" value="@offer.RowVersion" />
                             @switch (offer.OfferStatus)
                             {
                                 case OfferStatus.PendingApproval:

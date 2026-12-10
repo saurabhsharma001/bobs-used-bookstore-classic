@@ -14,6 +14,10 @@ Use AWS CLI v2, Python 3, and an AWS CLI profile with temporary credentials for 
 ./deploy/classic/deploy.sh <profile> <account-id> <region> [stack-name]
 ```
 
+The template defaults to the original Classic baseline. To deploy the stored-procedure version, set `SourceRepository` and `SourceCommit` to a public GitHub repository and the full commit SHA containing these changes. With the CLI helper, supply `BOOKSTORE_SOURCE_REPOSITORY` and `BOOKSTORE_SOURCE_COMMIT` together. The installer applies `db-scripts/bookstore-procedures.sql` when present in the selected source, grants the app the procedure role, and keeps the existing database and its data.
+
+For a local source snapshot already staged on the Windows host, an administrator can run `install.ps1 -SourcePath <absolute-source-directory>`. The standalone script has no embedded smoke checks. The CloudFormation version runs the smoke checks automatically.
+
 After editing the infrastructure or PowerShell sources, regenerate the standalone template from the repository root.
 
 ```bash

@@ -1,4 +1,5 @@
-﻿using Bookstore.Domain.Addresses;
+﻿using Bookstore.Data;
+using Bookstore.Domain.Addresses;
 using Bookstore.Domain.Carts;
 using Bookstore.Domain.Orders;
 using Bookstore.Web.Helpers;
@@ -8,6 +9,7 @@ using System.Threading.Tasks;
 
 namespace Bookstore.Web.Controllers
 {
+    [Authorize]
     public class CheckoutController : Controller
     {
         private readonly IAddressService addressService;
@@ -25,29 +27,41 @@ namespace Bookstore.Web.Controllers
 
         public async Task<ActionResult> Index()
         {
-            var shoppingCart = await shoppingCartService.GetShoppingCartAsync(HttpContext.GetShoppingCartCorrelationId());
-            var addresses = await addressService.GetAddressesAsync(User.GetSub());
-
-            return View(new CheckoutIndexViewModel(shoppingCart, addresses));
+            return View(await BuildCheckoutModelAsync());
         }
 
-        [HttpPost]
+        [HttpPost, ValidateAntiForgeryToken]
         public async Task<ActionResult> Index(CheckoutIndexViewModel model)
         {
-            if(!ModelState.IsValid) return  View(model);
-
-            var dto = new CreateOrderDto(User.GetSub(), HttpContext.GetShoppingCartCorrelationId(), model.SelectedAddressId);
-
-            var orderId = await orderService.CreateOrderAsync(dto);
-
-            return RedirectToAction("Finished", new { orderId });
+            if (ModelState.IsValid)
+            {
+                var dto = new CreateOrderDto(User.GetSub(), HttpContext.GetShoppingCartCorrelationId(), model.SelectedAddressId);
+                try
+                {
+                    var orderId = await orderService.CreateOrderAsync(dto);
+                    return RedirectToAction("Finished", new { orderId });
+                }
+                catch (BookstoreWorkflowException error)
+                {
+                    ModelState.AddModelError(string.Empty, error.Message);
+                }
+            }
+            return View(await BuildCheckoutModelAsync());
         }
 
         public async Task<ActionResult> Finished(int orderId)
         {
-            var order = await orderService.GetOrderAsync(orderId);
-
+            var order = await orderService.GetOrderAsync(orderId, User.GetSub());
+            if (order == null) return HttpNotFound();
             return View(new CheckoutFinishedViewModel(order));
+        }
+
+        private async Task<CheckoutIndexViewModel> BuildCheckoutModelAsync()
+        {
+            var correlationId = HttpContext.GetShoppingCartCorrelationId();
+            var cart = await shoppingCartService.GetShoppingCartAsync(correlationId) ?? new ShoppingCart(correlationId);
+            var addresses = await addressService.GetAddressesAsync(User.GetSub());
+            return new CheckoutIndexViewModel(cart, addresses);
         }
     }
 }

@@ -1,4 +1,7 @@
-﻿using System.Threading.Tasks;
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Bookstore.Data;
 using Bookstore.Web.Areas.Admin.Models.Inventory;
 using Bookstore.Domain.Books;
 using Bookstore.Domain.ReferenceData;
@@ -11,10 +14,13 @@ namespace Bookstore.Web.Areas.Admin.Controllers
         private readonly IBookService bookService;
         private readonly IReferenceDataService referenceDataService;
 
-        public InventoryController(IBookService bookService, IReferenceDataService referenceDataService)
+        private readonly BookstoreProcedures procedures;
+
+        public InventoryController(IBookService bookService, IReferenceDataService referenceDataService, BookstoreProcedures procedures)
         {
             this.bookService = bookService;
             this.referenceDataService = referenceDataService;
+            this.procedures = procedures;
         }
 
         public async Task<ActionResult> Index(BookFilters filters, int pageIndex = 1, int pageSize = 10)
@@ -23,6 +29,46 @@ namespace Bookstore.Web.Areas.Admin.Controllers
             var referenceDataItems = await referenceDataService.GetAllReferenceDataAsync();
 
             return View(new InventoryIndexViewModel(books, referenceDataItems));
+        }
+
+        public ActionResult AdjustStock()
+        {
+            return View(TempData["StockChanges"] as List<StockChange> ?? new List<StockChange>());
+        }
+
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<ActionResult> AdjustStock(string adjustments)
+        {
+            var rows = new Dictionary<int, int>();
+            var lines = (adjustments ?? string.Empty).Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+            foreach (var line in lines)
+            {
+                if (string.IsNullOrWhiteSpace(line)) continue;
+                var fields = line.Split(',');
+                if (fields.Length != 2 || !int.TryParse(fields[0], out var bookId) || bookId <= 0 ||
+                    !int.TryParse(fields[1], out var delta) || delta == 0 || rows.ContainsKey(bookId))
+                {
+                    ModelState.AddModelError("adjustments", "Enter one unique book ID and a nonzero quantity change on each line.");
+                    break;
+                }
+                rows.Add(bookId, delta);
+            }
+            if (ModelState.IsValid && (rows.Count < 1 || rows.Count > 100))
+                ModelState.AddModelError("adjustments", "Enter between 1 and 100 adjustments.");
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    TempData["StockChanges"] = await procedures.AdjustInventoryBatchAsync(rows);
+                    return RedirectToAction("AdjustStock");
+                }
+                catch (BookstoreWorkflowException error)
+                {
+                    ModelState.AddModelError("adjustments", error.Message);
+                }
+            }
+            return View(new List<StockChange>());
         }
 
         public async Task<ActionResult> Details(int id)

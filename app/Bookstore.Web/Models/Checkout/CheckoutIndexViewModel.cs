@@ -11,7 +11,7 @@ namespace Bookstore.Web.ViewModel.Checkout
 
         public List<CheckoutAddressViewModel> Addresses { get; set; } = new List<CheckoutAddressViewModel>();
 
-        [Required]
+        [Range(1, int.MaxValue, ErrorMessage = "Select a delivery address.")]
         public int SelectedAddressId { get; set; }
 
         public List<CheckoutItemViewModel> ShoppingCartItems { get; set; } = new List<CheckoutItemViewModel>();

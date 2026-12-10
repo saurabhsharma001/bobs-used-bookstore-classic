@@ -1,8 +1,5 @@
-﻿using Bookstore.Domain.Carts;
-using Bookstore.Domain.Customers;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace Bookstore.Domain.Orders
@@ -14,6 +11,8 @@ namespace Bookstore.Domain.Orders
         Task<IEnumerable<Order>> GetOrdersAsync(string sub);
 
         Task<Order> GetOrderAsync(int id);
+
+        Task<Order> GetOrderAsync(int id, string customerSub);
 
         Task<OrderStatistics> GetStatisticsAsync();
 
@@ -28,16 +27,9 @@ namespace Bookstore.Domain.Orders
     public class OrderService : IOrderService
     {
         private readonly IOrderRepository orderRepository;
-        private readonly IShoppingCartRepository shoppingCartRepository;
-        private readonly ICustomerRepository customerRepository;
-
-        public OrderService(IOrderRepository orderRepository,
-            IShoppingCartRepository shoppingCartRepository,
-            ICustomerRepository customerRepository)
+        public OrderService(IOrderRepository orderRepository)
         {
             this.orderRepository = orderRepository;
-            this.shoppingCartRepository = shoppingCartRepository;
-            this.customerRepository = customerRepository;
         }
 
         public async Task<IPaginatedList<Order>> GetOrdersAsync(OrderFilters filters, int pageIndex = 1, int pageSize = 10)
@@ -60,30 +52,14 @@ namespace Bookstore.Domain.Orders
             return (await orderRepository.GetStatisticsAsync()) ?? new OrderStatistics();
         }
 
-        public async Task<int> CreateOrderAsync(CreateOrderDto dto)
+        public Task<Order> GetOrderAsync(int id, string customerSub)
         {
-            var shoppingCart = await shoppingCartRepository.GetAsync(dto.CorrelationId);
+            return orderRepository.GetAsync(id, customerSub);
+        }
 
-            var customer = await customerRepository.GetAsync(dto.CustomerSub);
-
-            var order = new Order(customer.Id, dto.AddressId);
-
-            await orderRepository.AddAsync(order);
-
-            shoppingCart.GetShoppingCartItems(ShoppingCartItemFilter.ExcludeOutOfStockItems).ToList().ForEach(x =>
-            {
-                order.AddOrderItem(x.Book, x.Quantity);
-
-                x.Book.ReduceStockLevel(x.Quantity);
-
-                shoppingCart.RemoveShoppingCartItemById(x.Id);
-            });
-
-            // Because each repository implements a unit of work, changes to the shopping cart and to stock levels 
-            // are captured by the unit of work and can be persisted by called SaveChangesAsync on _any_ repository.
-            await orderRepository.SaveChangesAsync();
-
-            return order.Id;
+        public Task<int> CreateOrderAsync(CreateOrderDto dto)
+        {
+            return orderRepository.PlaceOrderFromCartAsync(dto);
         }
 
         public async Task UpdateOrderStatusAsync(UpdateOrderStatusDto dto)

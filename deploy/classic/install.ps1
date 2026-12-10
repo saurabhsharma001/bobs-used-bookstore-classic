@@ -1,3 +1,5 @@
+param([string]$SourcePath)
+
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -35,7 +37,7 @@ function Start-Installer($path, $arguments) {
 }
 
 function Use-Database($name, [scriptblock]$operation) {
-    $connection = New-Object System.Data.SqlClient.SqlConnection "Server=$sqlServer;Database=$name;Integrated Security=True;Connect Timeout=15;MultipleActiveResultSets=True;"
+    $connection = New-Object System.Data.SqlClient.SqlConnection "Server=$sqlServer;Database=$name;Integrated Security=True;Connect Timeout=15;"
     try {
         $connection.Open()
         & $operation $connection
@@ -100,12 +102,26 @@ try {
         } finally { $command.Dispose() }
     }
 
-    $source = "$root\bobs-used-bookstore-classic-$sourceCommit"
-    if (!(Test-Path "$source\BobsBookstoreClassic.sln")) {
-        Write-Output "Downloading bookstore GitHub revision $sourceCommit"
-        Invoke-WebRequest -UseBasicParsing -Uri "https://codeload.github.com/aws-samples/bobs-used-bookstore-classic/zip/$sourceCommit" -OutFile "$root\source.zip"
-        Expand-Archive "$root\source.zip" -DestinationPath $root -Force
+    if ($SourcePath) {
+        $source = (Resolve-Path -LiteralPath $SourcePath).Path
+    } else {
+        $repository = $env:SSM_sourceRepository
+        if (!$repository) { $repository = 'aws-samples/bobs-used-bookstore-classic' }
+        if ($env:SSM_sourceCommit) { $sourceCommit = $env:SSM_sourceCommit }
+        if ($repository -notmatch '^[a-zA-Z0-9-]+/[a-zA-Z0-9._-]+$' -or $sourceCommit -notmatch '^[0-9a-fA-F]{40}$') {
+            throw 'Specify a public GitHub owner/repository and a full 40-digit commit SHA.'
+        }
+        $owner, $repo = $repository -split '/', 2
+        $sourceParent = Join-Path $root "sources\$owner"
+        $source = Join-Path $sourceParent "$repo-$sourceCommit"
+        if (!(Test-Path "$source\BobsBookstoreClassic.sln")) {
+            Write-Output "Downloading bookstore GitHub revision $sourceCommit"
+            New-Item -ItemType Directory -Path $sourceParent -Force | Out-Null
+            Invoke-WebRequest -UseBasicParsing -Uri "https://codeload.github.com/$repository/zip/$sourceCommit" -OutFile "$root\source.zip"
+            Expand-Archive "$root\source.zip" -DestinationPath $sourceParent -Force
+        }
     }
+    if (!(Test-Path "$source\BobsBookstoreClassic.sln")) { throw 'The bookstore solution was not found in the source directory.' }
     $seed = "$source\db-scripts\bobs-used-bookstore-classic-db.sql"
     Use-Database 'master' {
         param($connection)
@@ -185,6 +201,7 @@ try {
     Write-Output 'Restoring and publishing Bookstore.Web'
     $project = "$source\app\Bookstore.Web\Bookstore.Web.csproj"
     $publishPath = "$root\Publish"
+    if (Test-Path $publishPath) { Remove-Item -LiteralPath $publishPath -Recurse -Force }
     $previousRevocationMode = $env:NUGET_CERT_REVOCATION_MODE
     try {
         # The private host has HTTPS egress. NuGet still verifies package signatures
@@ -211,6 +228,18 @@ try {
     if (!$errors) { $errors = $config.configuration.'system.web'.AppendChild($config.CreateElement('customErrors')) }
     $errors.SetAttribute('mode','On')
     $config.Save($configPath)
+
+    $procedures = "$source\db-scripts\bookstore-procedures.sql"
+    if (Test-Path $procedures) {
+        Write-Output 'Applying bookstore stored procedures'
+        Use-Database 'BookStoreClassic' {
+            param($connection)
+            foreach ($batch in ([IO.File]::ReadAllText($procedures) -split '(?im)^GO[ \t]*\r?$')) {
+                if ($batch.Trim()) { Invoke-Database $connection $batch }
+            }
+            Invoke-Database $connection "IF IS_ROLEMEMBER(N'bookstore_procedure_user', N'$poolIdentity') = 0 ALTER ROLE bookstore_procedure_user ADD MEMBER [$poolIdentity]"
+        }
+    }
 
     if (Test-Path "IIS:\Sites\$site") { Stop-Website $site -ErrorAction SilentlyContinue }
     New-Item -ItemType Directory -Path $sitePath -Force | Out-Null

@@ -72,6 +72,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ApplicationDbContext.cs" />
+    <Compile Include="BookstoreProcedures.cs" />
     <Compile Include="BookstoreConfiguration.cs" />
     <Compile Include="FileServices\LocalFileService.cs" />
     <Compile Include="FileServices\S3FileService.cs" />
@@ -88,6 +89,9 @@
     <Compile Include="Repositories\ReferenceDataRepository.cs" />
     <Compile Include="Repositories\ShoppingCartRepository.cs" />
     <Compile Include="BookstoreDbInitializer.cs" />
+    <EmbeddedResource Include="..\..\db-scripts\bookstore-procedures.sql">
+      <LogicalName>BookstoreProcedures.sql</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

@@ -45,6 +45,8 @@ namespace Bookstore.Web
             var connectionString = BookstoreConfiguration.GetConnectionString("BookstoreDatabaseConnection");
             builder.RegisterType<ApplicationDbContext>().WithParameter("connectionString", connectionString).InstancePerRequest();
 
+            builder.RegisterType<BookstoreProcedures>();
+
             builder.RegisterType<CustomerRepository>().As<ICustomerRepository>();
             builder.RegisterType<AddressRepository>().As<IAddressRepository>();
             builder.RegisterType<BookRepository>().As<IBookRepository>();

@@ -4,6 +4,16 @@ Parameters:
   WindowsAmi:
     Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
     Default: /aws/service/ami-windows-latest/Windows_Server-2022-English-Full-Base
+  SourceRepository:
+    Type: String
+    Default: aws-samples/bobs-used-bookstore-classic
+    AllowedPattern: '[a-zA-Z0-9-]+/[a-zA-Z0-9._-]+'
+    Description: Public GitHub owner and repository containing the app and database scripts
+  SourceCommit:
+    Type: String
+    Default: 5c7c0ae30ac892f8a698eeab222d422f1eabcaca
+    AllowedPattern: '[0-9a-fA-F]{40}'
+    Description: Full commit SHA in the source repository
   InstallMicrosoftIntermediate:
     Type: String
     Default: 'false'

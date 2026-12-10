@@ -13,10 +13,12 @@ namespace Bookstore.Data.Repositories
     public class OfferRepository : IOfferRepository
     {
         private readonly ApplicationDbContext dbContext;
+        private readonly BookstoreProcedures procedures;
 
-        public OfferRepository(ApplicationDbContext dbContext)
+        public OfferRepository(ApplicationDbContext dbContext, BookstoreProcedures procedures)
         {
             this.dbContext = dbContext;
+            this.procedures = procedures;
         }
 
         public async Task<OfferStatistics> GetStatisticsAsync()
@@ -94,6 +96,11 @@ namespace Bookstore.Data.Repositories
                 .Include(x => x.Publisher)
                 .Where(x => x.Customer.Sub == sub)
                 .ToListAsync();
+        }
+
+        Task IOfferRepository.UpdateStatusAsync(UpdateOfferStatusDto dto)
+        {
+            return procedures.UpdateOfferStatusAsync(dto);
         }
 
         async Task IOfferRepository.SaveChangesAsync()

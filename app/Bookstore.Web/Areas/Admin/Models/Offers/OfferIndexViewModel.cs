@@ -17,6 +17,7 @@ namespace Bookstore.Web.Areas.Admin.Models.Offers
                 Items.Add(new OfferIndexItemViewModel
                 {
                     OfferId = offer.Id,
+                    RowVersion = Convert.ToBase64String(offer.RowVersion),
                     BookName = offer.BookName,
                     Author = offer.Author,
                     Genre = offer.Genre.Text,
@@ -51,6 +52,8 @@ namespace Bookstore.Web.Areas.Admin.Models.Offers
     public class OfferIndexItemViewModel
     {
         public int OfferId { get; set; }
+
+        public string RowVersion { get; set; }
 
         public string BookName { get; set; }
 

@@ -12,15 +12,17 @@ namespace Bookstore.Data.Repositories
     public class OrderRepository : IOrderRepository
     {
         private readonly ApplicationDbContext dbContext;
+        private readonly BookstoreProcedures procedures;
 
-        public OrderRepository(ApplicationDbContext dbContext)
+        public OrderRepository(ApplicationDbContext dbContext, BookstoreProcedures procedures)
         {
             this.dbContext = dbContext;
+            this.procedures = procedures;
         }
 
-        async Task IOrderRepository.AddAsync(Order order)
+        Task<int> IOrderRepository.PlaceOrderFromCartAsync(CreateOrderDto dto)
         {
-            await Task.Run(() => dbContext.Order.Add(order));
+            return procedures.PlaceOrderFromCartAsync(dto);
         }
 
         async Task<Order> IOrderRepository.GetAsync(int id)
@@ -39,7 +41,9 @@ namespace Bookstore.Data.Repositories
 
         async Task<Order> IOrderRepository.GetAsync(int id, string sub)
         {
-            return await dbContext.Order.SingleOrDefaultAsync(x => x.Id == id && x.Customer.Sub == sub);
+            return await dbContext.Order
+                .Include(x => x.OrderItems.Select(item => item.Book))
+                .SingleOrDefaultAsync(x => x.Id == id && x.Customer.Sub == sub);
         }
 
         async Task<IEnumerable<Book>> IOrderRepository.ListBestSellingBooksAsync(int count)

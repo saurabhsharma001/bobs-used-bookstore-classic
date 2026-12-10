@@ -25,6 +25,12 @@ namespace Bookstore.Domain
             this.pageSize = pageSize;
         }
 
+        public PaginatedList(IEnumerable<T> items, int count, int pageIndex, int pageSize) : base(items)
+        {
+            PageIndex = pageIndex;
+            TotalPages = (int)Math.Ceiling(count / (double)pageSize);
+        }
+
         public async Task PopulateAsync()
         {
             var count = await source.CountAsync();

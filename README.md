@@ -37,6 +37,12 @@ With the exception of the database service*, you can use any combination of AWS 
 
 > \* The RDS for SQL Server database is deployed to a private subnet and is not accessible outside of the application's VPC
 
+## Database procedures
+
+For an existing SQL Server database, apply [the stored-procedure migration](db-scripts/bookstore-procedures.sql) in the configured bookstore database before starting the updated app. The script is safe to rerun. Run it with a database administrator account, then add the application database user to the `bookstore_procedure_user` role. The app also uses its existing table permissions for workflows outside these procedures. Fresh databases seeded by the local EF initializer install the procedures automatically.
+
+The procedures back storefront search and checkout, the admin dashboard, offer status changes, and bulk stock adjustments. Checkout leaves wishlist items and completely out-of-stock books in the cart. If a book has some stock but the cart requests more than is available, checkout rolls back and asks the customer to review the quantities.
+
 ## Amazon Cognito first run
 Use the following credentials the first time you authenticate using the AWS implementation of the authentication service:
 

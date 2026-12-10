@@ -8,6 +8,7 @@
 
 <div class="d-flex m-3">
     <h5 class="me-auto">Inventory</h5>
+    @Html.ActionLink("Adjust Stock", "AdjustStock", null, new { @class = "btn btn-outline-primary me-2" })
     @Html.ActionLink("New Book", "Create", new { controller = "Inventory"}, new { @class = "btn btn-primary" })
 </div>
 
@@ -91,7 +92,7 @@
                 @foreach (var book in Model.Items)
                 {
                     <tr>
-                        <td>@book.Name</td>
+                        <td>@book.Name <small class="text-muted">(#@book.Id)</small></td>
                         <td>@book.Author</td>
                         <td>@book.Publisher</td>
                         <td>@book.Genre</td>

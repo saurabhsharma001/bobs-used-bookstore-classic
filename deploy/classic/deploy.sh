@@ -22,11 +22,16 @@ template=$(mktemp)
 trap 'rm -f "$template"' EXIT
 python3 "$script_dir/render-template.py" > "$template"
 "${aws_cli[@]}" cloudformation validate-template --template-body "file://$template" >/dev/null
+parameters=("InstallMicrosoftIntermediate=${BOOKSTORE_INSTALL_MS_INTERMEDIATE:-false}")
+if [[ -n ${BOOKSTORE_SOURCE_REPOSITORY:-} || -n ${BOOKSTORE_SOURCE_COMMIT:-} ]]; then
+  parameters+=("SourceRepository=${BOOKSTORE_SOURCE_REPOSITORY:?set BOOKSTORE_SOURCE_REPOSITORY and BOOKSTORE_SOURCE_COMMIT}")
+  parameters+=("SourceCommit=${BOOKSTORE_SOURCE_COMMIT:?set BOOKSTORE_SOURCE_REPOSITORY and BOOKSTORE_SOURCE_COMMIT}")
+fi
 "${aws_cli[@]}" cloudformation deploy \
   --stack-name "$stack_name" \
   --template-file "$template" \
   --capabilities CAPABILITY_IAM \
-  --parameter-overrides "InstallMicrosoftIntermediate=${BOOKSTORE_INSTALL_MS_INTERMEDIATE:-false}" \
+  --parameter-overrides "${parameters[@]}" \
   --no-fail-on-empty-changeset \
   --tags Project=bookstore-classic Environment=demo
 "${aws_cli[@]}" cloudformation describe-stacks --stack-name "$stack_name" \

@@ -16,7 +16,7 @@ namespace Bookstore.Domain.Orders
 
         Task<IEnumerable<Order>> ListAsync(string sub);
 
-        Task AddAsync(Order order);
+        Task<int> PlaceOrderFromCartAsync(CreateOrderDto dto);
 
         Task<OrderStatistics> GetStatisticsAsync();
 

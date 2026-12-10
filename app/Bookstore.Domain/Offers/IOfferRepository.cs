@@ -14,6 +14,8 @@ namespace Bookstore.Domain.Offers
 
         Task AddAsync(Offer offer);
 
+        Task UpdateStatusAsync(UpdateOfferStatusDto dto);
+
         Task SaveChangesAsync();
 
         Task<OfferStatistics> GetStatisticsAsync();

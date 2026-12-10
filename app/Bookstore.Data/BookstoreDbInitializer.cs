@@ -2,6 +2,9 @@
 using Bookstore.Domain.ReferenceData;
 using System.Collections.Generic;
 using System.Data.Entity;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace Bookstore.Data
 {
@@ -55,6 +58,19 @@ namespace Bookstore.Data
             context.Book.AddRange(books);
 
             context.SaveChanges();
+
+            using (var resource = typeof(BookstoreDbInitializer).Assembly.GetManifestResourceStream("BookstoreProcedures.sql"))
+            using (var reader = new StreamReader(resource))
+            {
+                // Keep the transaction in one outer command when MARS is enabled.
+                // Execute each DDL batch in its own scope for CREATE OR ALTER PROCEDURE.
+                var batches = Regex.Split(reader.ReadToEnd(), @"(?im)^GO[ \t]*\r?$")
+                    .Where(batch => !string.IsNullOrWhiteSpace(batch)).ToArray();
+                var definitions = batches.Skip(1).Take(batches.Length - 2)
+                    .Select(batch => "EXEC sys.sp_executesql N'" + batch.Replace("'", "''") + "';");
+                var migration = batches[0] + "\n" + string.Join("\n", definitions) + "\n" + batches.Last();
+                context.Database.ExecuteSqlCommand(TransactionalBehavior.DoNotEnsureTransaction, migration);
+            }
         }
     }
 }

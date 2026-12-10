@@ -3,7 +3,9 @@ using Bookstore.Domain.Books;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.Entity;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -82,41 +84,16 @@ namespace Bookstore.Data.Repositories
 
         async Task<IPaginatedList<Book>> IBookRepository.ListAsync(string searchString, string sortBy, int pageIndex, int pageSize)
         {
-            var query = dbContext.Book.AsQueryable();
-
-            if (!string.IsNullOrWhiteSpace(searchString))
-            {
-                query = query.Where(x => x.Name.Contains(searchString) ||
-                                         x.Genre.Text.Contains(searchString) ||
-                                         x.BookType.Text.Contains(searchString) ||
-                                         x.ISBN.Contains(searchString) ||
-                                         x.Publisher.Text.Contains(searchString));
-            };
-
-            switch (sortBy)
-            {
-                case "Name":
-                    query = query.OrderBy(x => x.Name);
-                    break;
-
-                case "PriceAsc":
-                    query = query.OrderBy(x => x.Price);
-                    break;
-
-                case "PriceDesc":
-                    query = query.OrderByDescending(x => x.Price);
-                    break;
-
-                default:
-                    query.OrderBy(x => x.Name);
-                    break;
-            }
-
-            var result = new PaginatedList<Book>(query, pageIndex, pageSize);
-
-            await result.PopulateAsync();
-
-            return result;
+            pageIndex = Math.Max(1, pageIndex);
+            pageSize = Math.Max(1, pageSize);
+            var total = new SqlParameter("@TotalCount", SqlDbType.Int) { Direction = ParameterDirection.Output };
+            var items = await dbContext.Book.SqlQuery(
+                "EXEC dbo.SearchBooks @Search, @Sort, @PageIndex, @PageSize, @TotalCount OUTPUT",
+                new SqlParameter("@Search", SqlDbType.NVarChar, -1) { Value = string.IsNullOrWhiteSpace(searchString) ? (object)DBNull.Value : searchString },
+                new SqlParameter("@Sort", SqlDbType.NVarChar, 16) { Value = (object)sortBy ?? DBNull.Value },
+                new SqlParameter("@PageIndex", pageIndex),
+                new SqlParameter("@PageSize", pageSize), total).AsNoTracking().ToListAsync();
+            return new PaginatedList<Book>(items, (int)total.Value, pageIndex, pageSize);
         }
 
         async Task IBookRepository.AddAsync(Book book)

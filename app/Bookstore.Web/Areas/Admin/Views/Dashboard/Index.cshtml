@@ -1,7 +1,7 @@
 ﻿@using Bookstore.Domain;
 @using Bookstore.Domain.Offers;
 @using Bookstore.Domain.Orders
-@model Bookstore.Web.Areas.Admin.Models.Dashboard.DashboardIndexViewModel
+@model Bookstore.Data.AdminDashboard
 
 @{
     ViewData["Title"] = "Dashboard";
@@ -47,4 +47,20 @@
             </ul>
         </div>
     </div>
+</div>
+<div class="card m-3">
+    <div class="card-header">Top books by units ordered</div>
+    <ul class="list-group list-group-flush">
+        @if (Model.TopBooks.Count == 0)
+        {
+            <li class="list-group-item">No books have been ordered yet.</li>
+        }
+        @foreach (var book in Model.TopBooks)
+        {
+            <li class="list-group-item d-flex justify-content-between">
+                @Html.ActionLink(book.Name ?? "Untitled", "Details", "Inventory", new { id = book.BookId }, null)
+                <span>@book.UnitsOrdered</span>
+            </li>
+        }
+    </ul>
 </div>

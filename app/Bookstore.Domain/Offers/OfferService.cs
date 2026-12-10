@@ -67,15 +67,9 @@ namespace Bookstore.Domain.Offers
             await offerRepository.SaveChangesAsync();
         }
 
-        public async Task UpdateOfferStatusAsync(UpdateOfferStatusDto dto)
+        public Task UpdateOfferStatusAsync(UpdateOfferStatusDto dto)
         {
-            var offer = await GetOfferAsync(dto.OfferId);
-
-            offer.OfferStatus = dto.Status;
-
-            offer.UpdatedOn = DateTime.UtcNow;
-
-            await offerRepository.SaveChangesAsync();
+            return offerRepository.UpdateStatusAsync(dto);
         }
 
         public async Task<OfferStatistics> GetStatisticsAsync()

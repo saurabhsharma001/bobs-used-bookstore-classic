@@ -38,14 +38,17 @@
     public class UpdateOfferStatusDto
     {
         public UpdateOfferStatusDto(
-        int OfferId,
-        OfferStatus Status)
+            int offerId, OfferStatus status, byte[] expectedVersion, string actor)
         {
-            this.OfferId = OfferId;
-            this.Status = Status;
+            OfferId = offerId;
+            Status = status;
+            ExpectedVersion = expectedVersion;
+            Actor = actor;
         }
 
         public int OfferId { get; }
         public OfferStatus Status { get; }
+        public byte[] ExpectedVersion { get; }
+        public string Actor { get; }
     }
 }

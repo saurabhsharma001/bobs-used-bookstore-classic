@@ -1,4 +1,7 @@
-﻿using System.Threading.Tasks;
+﻿using System;
+using System.Threading.Tasks;
+using Bookstore.Data;
+using Bookstore.Web.Helpers;
 using System.Web.Mvc;
 using Bookstore.Domain.Offers;
 using Bookstore.Domain.ReferenceData;
@@ -25,37 +28,49 @@ namespace Bookstore.Web.Areas.Admin.Controllers
             return View(new OfferIndexViewModel(offers, referenceData));
         }
 
-        [HttpPost]
-        public async Task<ActionResult> ApproveAsync(int id)
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<ActionResult> ApproveAsync(int id, string rowVersion)
         {
-            return await UpdateOfferStatus(id, OfferStatus.Approved, "The offer has been approved");
+            return await UpdateOfferStatus(id, rowVersion, OfferStatus.Approved, "The offer has been approved");
         }
 
-        [HttpPost]
-        public async Task<ActionResult> RejectAsync(int id)
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<ActionResult> RejectAsync(int id, string rowVersion)
         {
-            return await UpdateOfferStatus(id, OfferStatus.Rejected, "The offer has been rejected");
+            return await UpdateOfferStatus(id, rowVersion, OfferStatus.Rejected, "The offer has been rejected");
         }
 
-        [HttpPost]
-        public async Task<ActionResult> ReceivedAsync(int id)
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<ActionResult> ReceivedAsync(int id, string rowVersion)
         {
-            return await UpdateOfferStatus(id, OfferStatus.Received, "The book has been received");
+            return await UpdateOfferStatus(id, rowVersion, OfferStatus.Received, "The book has been received");
         }
 
-        [HttpPost]
-        public async Task<ActionResult> PaidAsync(int id)
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<ActionResult> PaidAsync(int id, string rowVersion)
         {
-            return await UpdateOfferStatus(id, OfferStatus.Paid, "The customer has been paid");
+            return await UpdateOfferStatus(id, rowVersion, OfferStatus.Paid, "The customer has been paid");
         }
 
-        private async Task<ActionResult> UpdateOfferStatus(int id, OfferStatus status, string message)
+        private async Task<ActionResult> UpdateOfferStatus(int id, string rowVersion, OfferStatus status, string message)
         {
-            var dto = new UpdateOfferStatusDto(id, status);
+            if (string.IsNullOrEmpty(rowVersion) || rowVersion.Length != 12)
+                return new HttpStatusCodeResult(400);
 
-            await offerService.UpdateOfferStatusAsync(dto);
+            byte[] expectedVersion;
+            try { expectedVersion = Convert.FromBase64String(rowVersion); }
+            catch (FormatException) { return new HttpStatusCodeResult(400); }
+            if (expectedVersion.Length != 8) return new HttpStatusCodeResult(400);
 
-            TempData["Message"] = message;
+            try
+            {
+                await offerService.UpdateOfferStatusAsync(new UpdateOfferStatusDto(id, status, expectedVersion, User.GetSub()));
+                TempData["Message"] = message;
+            }
+            catch (BookstoreWorkflowException error)
+            {
+                TempData["Message"] = error.Message;
+            }
 
             return RedirectToAction("Index");
         }
