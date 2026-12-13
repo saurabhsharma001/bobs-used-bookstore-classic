@@ -1,6 +1,464 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" compressed="false">
-  <diagram id="bookstore-net10" name="Side-by-side deployment">
+  <diagram id="bookstore-linux" name="Windows and Linux deployment">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1520" pageHeight="855" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Bob’s Used Bookstore on Windows and Linux&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=33;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="36" y="24" width="1448" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Classic on Windows and .NET 10 on Linux share the BookStoreClassic database." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#466076;fontSize=17;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="38" y="78" width="1444" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="region" value="AWS Region · Ohio (us-east-2)" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#416F82;fillColor=#FFFFFF;fontColor=#416F82;dashed=1;align=left;verticalAlign=top;spacingLeft=37;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="302" y="122" width="1180" height="680" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc" value="Amazon VPC · 10.172.0.0/24" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#7343CB;fillColor=#FCFAFF;fontColor=#7343CB;dashed=0;align=left;verticalAlign=top;spacingLeft=76;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="region" vertex="1">
+          <mxGeometry x="22" y="141" width="1136" height="511" as="geometry" />
+        </mxCell>
+        <mxCell id="az" value="Application Availability Zone" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_availability_zone;strokeColor=#617C90;fillColor=none;fontColor=#617C90;dashed=1;align=left;verticalAlign=top;spacingLeft=78;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="vpc" vertex="1">
+          <mxGeometry x="21" y="45" width="1095" height="375" as="geometry" />
+        </mxCell>
+        <mxCell id="app-subnet" value="Private application subnet · 10.172.0.64/26" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_subnet;strokeColor=#107566;fillColor=#EFF8F6;fontColor=#107566;dashed=0;align=left;verticalAlign=top;spacingLeft=37;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="az" vertex="1">
+          <mxGeometry x="20" y="40" width="842" height="315" as="geometry" />
+        </mxCell>
+        <mxCell id="public" value="Public egress subnet" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_subnet;strokeColor=#577515;fillColor=#F4F8EC;fontColor=#577515;dashed=0;align=left;verticalAlign=top;spacingLeft=37;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="az" vertex="1">
+          <mxGeometry x="875" y="40" width="200" height="315" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop" value="" style="rounded=1;arcSize=10;html=1;fillColor=#F7FAFC;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="36" y="343" width="228" height="153" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop-icon" value="" style="shape=mxgraph.aws4.client;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#232F3E;strokeColor=none;" parent="laptop" vertex="1">
+          <mxGeometry x="14" y="57" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop-text" value="&lt;b&gt;Operator laptop&lt;/b&gt;&lt;br&gt;AWS CLI + Session Manager&lt;br&gt;&lt;br&gt;Classic · localhost:8080&lt;br&gt;.NET 10 · localhost:8082" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="laptop" vertex="1">
+          <mxGeometry x="65" y="5" width="154" height="143" as="geometry" />
+        </mxCell>
+        <mxCell id="ssm" value="" style="rounded=1;arcSize=10;html=1;fillColor=#F3F8FB;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="region" vertex="1">
+          <mxGeometry x="33" y="42" width="252" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="ssm-icon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.systems_manager;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#DD344C;strokeColor=none;" parent="ssm" vertex="1">
+          <mxGeometry x="14" y="20" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ssm-text" value="&lt;b&gt;AWS Systems Manager&lt;/b&gt;&lt;br&gt;Session Manager tunnels&lt;br&gt;State Manager installation" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="ssm" vertex="1">
+          <mxGeometry x="65" y="5" width="178" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="cfn" value="" style="rounded=1;arcSize=10;html=1;fillColor=#FCF7FA;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="region" vertex="1">
+          <mxGeometry x="300" y="42" width="235" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="cfn-icon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudformation;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#E7157B;strokeColor=none;" parent="cfn" vertex="1">
+          <mxGeometry x="14" y="20" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="cfn-text" value="&lt;b&gt;AWS CloudFormation&lt;/b&gt;&lt;br&gt;Classic and Linux stacks" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="cfn" vertex="1">
+          <mxGeometry x="65" y="5" width="161" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="" style="rounded=1;arcSize=10;html=1;fillColor=#F6F9EE;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="region" vertex="1">
+          <mxGeometry x="550" y="42" width="271" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-icon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#7AA116;strokeColor=none;" parent="s3" vertex="1">
+          <mxGeometry x="14" y="20" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-text" value="&lt;b&gt;Private Amazon S3 bucket&lt;/b&gt;&lt;br&gt;Linux bundle and SQL certificate" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="s3" vertex="1">
+          <mxGeometry x="65" y="5" width="197" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="secrets" value="" style="rounded=1;arcSize=10;html=1;fillColor=#FCF7F8;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="region" vertex="1">
+          <mxGeometry x="836" y="42" width="305" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="secrets-icon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.secrets_manager;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#DD344C;strokeColor=none;" parent="secrets" vertex="1">
+          <mxGeometry x="14" y="20" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="secrets-text" value="&lt;b&gt;AWS Secrets Manager&lt;/b&gt;&lt;br&gt;Dedicated Linux app SQL login" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="secrets" vertex="1">
+          <mxGeometry x="65" y="5" width="231" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="linux" value="Amazon EC2 · Amazon Linux 2023" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_ec2_instance_contents;strokeColor=#D86613;fillColor=#FFFDFC;fontColor=#D86613;dashed=0;align=left;verticalAlign=top;spacingLeft=37;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="app-subnet" vertex="1">
+          <mxGeometry x="18" y="49" width="330" height="219" as="geometry" />
+        </mxCell>
+        <mxCell id="windows" value="Amazon EC2 · Windows Server" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_ec2_instance_contents;strokeColor=#D86613;fillColor=#FFFDFC;fontColor=#D86613;dashed=0;align=left;verticalAlign=top;spacingLeft=37;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="app-subnet" vertex="1">
+          <mxGeometry x="462" y="49" width="361" height="219" as="geometry" />
+        </mxCell>
+        <mxCell id="net10" value="" style="rounded=1;arcSize=10;html=1;fillColor=#FFFFFF;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="linux" vertex="1">
+          <mxGeometry x="18" y="45" width="294" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="net10-icon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#ED7100;strokeColor=none;" parent="net10" vertex="1">
+          <mxGeometry x="14" y="19" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="net10-text" value="&lt;b&gt;Bookstore .NET 10&lt;/b&gt;&lt;br&gt;Kestrel under systemd&lt;br&gt;Loopback TCP 8081" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="net10" vertex="1">
+          <mxGeometry x="65" y="5" width="220" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="linux-control" value="SSM Agent · IMDSv2 required&lt;br&gt;Encrypted gp3 · zero inbound rules" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#466076;fontSize=14;fontFamily=Helvetica;" parent="linux" vertex="1">
+          <mxGeometry x="18" y="136" width="294" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="classic" value="&lt;b&gt;Bookstore Classic&lt;/b&gt; · IIS · loopback TCP 8080" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="windows" vertex="1">
+          <mxGeometry x="21" y="43" width="320" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="shared-memory" value="Windows Integrated Auth over local shared memory ↓" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#107566;fontSize=12;fontFamily=Helvetica;" parent="windows" vertex="1">
+          <mxGeometry x="21" y="73" width="320" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sql" value="" style="rounded=1;arcSize=10;html=1;fillColor=#EDF8F5;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="windows" vertex="1">
+          <mxGeometry x="19" y="106" width="322" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="sql-icon" value="" style="shape=mxgraph.aws4.generic_database;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#107566;strokeColor=none;" parent="sql" vertex="1">
+          <mxGeometry x="14" y="18" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="sql-text" value="&lt;b&gt;SQL Server Express&lt;/b&gt;&lt;br&gt;BookStoreClassic · shared data&lt;br&gt;and stored procedures" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="sql" vertex="1">
+          <mxGeometry x="65" y="5" width="248" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="windows-control" value="SSM Agent · SQL firewall scoped to the Linux host" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#466076;fontSize=11;fontFamily=Helvetica;" parent="windows" vertex="1">
+          <mxGeometry x="21" y="187" width="322" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tunnel-label" value="Session Manager tunnels to both EC2 hosts" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#176487;fontSize=13;fontFamily=Helvetica;" parent="az" vertex="1">
+          <mxGeometry x="383" y="8" width="332" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sql-tcp" value="&lt;b&gt;TCP 1433&lt;/b&gt;&lt;br&gt;Pinned TLS" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#107566;fontSize=12;fontFamily=Helvetica;" parent="app-subnet" vertex="1">
+          <mxGeometry x="354" y="117" width="101" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="subnet-control" value="Private IPs · Windows SQL ingress allows only the Linux security group" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#107566;fontSize=13;fontFamily=Helvetica;" parent="app-subnet" vertex="1">
+          <mxGeometry x="17" y="279" width="797" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="nat-cidr" value="10.172.0.0/26" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#466076;fontSize=14;fontFamily=Helvetica;" parent="public" vertex="1">
+          <mxGeometry x="13" y="40" width="174" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="nat" value="" style="shape=mxgraph.aws4.nat_gateway;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#7343CB;strokeColor=none;" parent="public" vertex="1">
+          <mxGeometry x="78" y="102" width="43" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="nat-text" value="&lt;b&gt;NAT gateway&lt;/b&gt;&lt;br&gt;Elastic IP" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=12;fontFamily=Helvetica;" parent="public" vertex="1">
+          <mxGeometry x="6" y="159" width="85" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="igw" value="" style="shape=mxgraph.aws4.internet_gateway;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#7343CB;strokeColor=none;" parent="vpc" vertex="1">
+          <mxGeometry x="974" y="445" width="43" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="igw-text" value="&lt;b&gt;Internet gateway&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=12;fontFamily=Helvetica;" parent="vpc" vertex="1">
+          <mxGeometry x="848" y="454" width="118" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="egress" value="Outbound HTTPS from the private application subnet uses the NAT gateway." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#466076;fontSize=13;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="342" y="811" width="1100" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop-ssm" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#176487;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;endArrow=block;endFill=1;" edge="1" source="laptop" target="ssm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="283" y="420" />
+              <mxPoint x="283" y="204" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ssm-linux" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#176487;exitX=0.38;exitY=1;entryX=0.9818;entryY=0;dashed=1;endArrow=block;endFill=1;" edge="1" source="ssm" target="linux">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="431" y="254" />
+              <mxPoint x="707" y="254" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ssm-windows" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#176487;exitX=0.8;exitY=1;entryX=0.56;entryY=0;dashed=1;endArrow=block;endFill=1;" edge="1" source="ssm" target="windows">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="537" y="260" />
+              <mxPoint x="1029" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="net10-sql" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#107566;exitX=1;exitY=0.85;entryX=0;entryY=0.3;dashed=0;endArrow=block;endFill=1;" edge="1" source="net10" target="sql">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="763" y="507" />
+              <mxPoint x="763" y="525" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nat-igw" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#7343CB;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=0;endArrow=block;endFill=1;" edge="1" source="nat" target="igw">
+          <mxGeometry relative="1" as="geometry">
+            </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="bookstore-aurora" name="Aurora migration target">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1520" pageHeight="800" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Bob’s Used Bookstore Aurora migration target&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=33;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="36" y="24" width="1448" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="The converted schema and copied SQL Server data are in Aurora. See Linux .NET 10 on Aurora for the app connection." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#466076;fontSize=17;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="38" y="78" width="1444" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="region" value="AWS Region · Ohio (us-east-2)" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#416F82;fillColor=#FFFFFF;fontColor=#416F82;dashed=1;align=left;verticalAlign=top;spacingLeft=37;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="302" y="122" width="1180" height="608" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc" value="Amazon VPC · 10.172.0.0/24" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#7343CB;fillColor=#FCFAFF;fontColor=#7343CB;dashed=0;align=left;verticalAlign=top;spacingLeft=76;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="region" vertex="1">
+          <mxGeometry x="22" y="142" width="1136" height="442" as="geometry" />
+        </mxCell>
+        <mxCell id="az-a" value="Application Availability Zone" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_availability_zone;strokeColor=#617C90;fillColor=none;fontColor=#617C90;dashed=1;align=left;verticalAlign=top;spacingLeft=78;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="vpc" vertex="1">
+          <mxGeometry x="22" y="44" width="1092" height="238" as="geometry" />
+        </mxCell>
+        <mxCell id="az-b" value="Second Availability Zone" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_availability_zone;strokeColor=#617C90;fillColor=none;fontColor=#617C90;dashed=1;align=left;verticalAlign=top;spacingLeft=78;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="vpc" vertex="1">
+          <mxGeometry x="22" y="295" width="1092" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="app-subnet" value="Private application subnet · 10.172.0.64/26" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_subnet;strokeColor=#107566;fillColor=#EFF8F6;fontColor=#107566;dashed=0;align=left;verticalAlign=top;spacingLeft=37;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="az-a" vertex="1">
+          <mxGeometry x="24" y="36" width="468" height="183" as="geometry" />
+        </mxCell>
+        <mxCell id="db-subnet-a" value="Isolated database subnet · 10.172.0.128/26" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_subnet;strokeColor=#7343CB;fillColor=#F8F5FF;fontColor=#7343CB;dashed=0;align=left;verticalAlign=top;spacingLeft=37;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="az-a" vertex="1">
+          <mxGeometry x="564" y="36" width="506" height="183" as="geometry" />
+        </mxCell>
+        <mxCell id="db-subnet-b" value="Isolated database subnet · 10.172.0.192/26" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_subnet;strokeColor=#7343CB;fillColor=#F8F5FF;fontColor=#7343CB;dashed=0;align=left;verticalAlign=top;spacingLeft=37;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="az-b" vertex="1">
+          <mxGeometry x="564" y="28" width="506" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="az-note" value="Aurora DB subnet group spans both Availability Zones." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#466076;fontSize=14;fontFamily=Helvetica;" parent="az-b" vertex="1">
+          <mxGeometry x="29" y="44" width="492" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="db-subnet-b-note" value="Subnet group member" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#466076;fontSize=14;fontFamily=Helvetica;" parent="db-subnet-b" vertex="1">
+          <mxGeometry x="48" y="38" width="420" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="ssm" value="" style="rounded=1;arcSize=10;html=1;fillColor=#F3F8FB;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="region" vertex="1">
+          <mxGeometry x="33" y="42" width="250" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="ssm-icon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.systems_manager;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#DD344C;strokeColor=none;" parent="ssm" vertex="1">
+          <mxGeometry x="14" y="20" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ssm-text" value="&lt;b&gt;AWS Systems Manager&lt;/b&gt;&lt;br&gt;Remote-host port forwarding" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="ssm" vertex="1">
+          <mxGeometry x="65" y="5" width="176" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="cfn-lambda" value="" style="rounded=1;arcSize=10;html=1;fillColor=#FFF8F0;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="region" vertex="1">
+          <mxGeometry x="345" y="42" width="300" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="cfn-lambda-icon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#ED7100;strokeColor=none;" parent="cfn-lambda" vertex="1">
+          <mxGeometry x="14" y="20" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="cfn-lambda-text" value="&lt;b&gt;Aurora schema bootstrap&lt;/b&gt;&lt;br&gt;CloudFormation custom resource&lt;br&gt;Lambda applies the ATX DDL" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="cfn-lambda" vertex="1">
+          <mxGeometry x="65" y="5" width="226" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="secret" value="" style="rounded=1;arcSize=10;html=1;fillColor=#FCF7F8;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="region" vertex="1">
+          <mxGeometry x="823" y="42" width="318" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="secret-icon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.secrets_manager;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#DD344C;strokeColor=none;" parent="secret" vertex="1">
+          <mxGeometry x="14" y="20" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="secret-text" value="&lt;b&gt;AWS Secrets Manager&lt;/b&gt;&lt;br&gt;RDS-managed admin credential" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="secret" vertex="1">
+          <mxGeometry x="65" y="5" width="244" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop" value="" style="rounded=1;arcSize=10;html=1;fillColor=#F7FAFC;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="36" y="349" width="228" height="117" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop-icon" value="" style="shape=mxgraph.aws4.client;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#232F3E;strokeColor=none;" parent="laptop" vertex="1">
+          <mxGeometry x="14" y="39" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop-text" value="&lt;b&gt;Operator laptop&lt;/b&gt;&lt;br&gt;psql · localhost:15432&lt;br&gt;TLS hostname verification" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="laptop" vertex="1">
+          <mxGeometry x="65" y="5" width="154" height="107" as="geometry" />
+        </mxCell>
+        <mxCell id="source" value="" style="rounded=1;arcSize=10;html=1;fillColor=#FFFFFF;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="app-subnet" vertex="1">
+          <mxGeometry x="21" y="50" width="425" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="source-icon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#ED7100;strokeColor=none;" parent="source" vertex="1">
+          <mxGeometry x="14" y="31" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="source-text" value="&lt;b&gt;Windows EC2 · SQL Server Express&lt;/b&gt;&lt;br&gt;BookStoreClassic · data source&lt;br&gt;SSM Agent forwards PostgreSQL traffic" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="source" vertex="1">
+          <mxGeometry x="65" y="5" width="351" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="aurora" value="" style="rounded=1;arcSize=10;html=1;fillColor=#FFFFFF;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="db-subnet-a" vertex="1">
+          <mxGeometry x="25" y="41" width="455" height="109" as="geometry" />
+        </mxCell>
+        <mxCell id="aurora-icon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.aurora;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#C925D1;strokeColor=none;" parent="aurora" vertex="1">
+          <mxGeometry x="14" y="35" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="aurora-text" value="&lt;b&gt;Amazon Aurora PostgreSQL 16&lt;/b&gt;&lt;br&gt;One Serverless v2 writer · TCP 5432&lt;br&gt;bookstore / bob_book_store_dbo&lt;br&gt;Private endpoint · TLS required" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="aurora" vertex="1">
+          <mxGeometry x="65" y="5" width="381" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="tls-label" value="&lt;b&gt;TLS 5432&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#107566;fontSize=12;fontFamily=Helvetica;" parent="az-a" vertex="1">
+          <mxGeometry x="491" y="89" width="97" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="data-api-label" value="RDS Data API · HTTPS" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#176487;fontSize=13;fontFamily=Helvetica;" parent="vpc" vertex="1">
+          <mxGeometry x="639" y="7" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="migration-foot" value="One-time data copy from SQL Server. The Windows host forwards operator sessions to Aurora over TCP 5432." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#466076;fontSize=13;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="338" y="743" width="1090" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop-ssm" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#176487;exitX=1;exitY=0.48;entryX=0;entryY=0.5;dashed=1;endArrow=block;endFill=1;" edge="1" source="laptop" target="ssm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="283" y="405" />
+              <mxPoint x="283" y="203" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ssm-windows" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#176487;exitX=0.35;exitY=1;entryX=0.127;entryY=0;dashed=1;endArrow=block;endFill=1;" edge="1" source="ssm" target="source">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="423" y="252" />
+              <mxPoint x="382" y="252" />
+              <mxPoint x="382" y="376" />
+              <mxPoint x="445" y="376" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="windows-aurora" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#107566;exitX=1;exitY=0.39;entryX=0;entryY=0.435;dashed=0;endArrow=block;endFill=1;" edge="1" source="source" target="aurora">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="schema-api" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#176487;exitX=0.65;exitY=1;entryX=0.85;entryY=0;dashed=1;endArrow=block;endFill=1;" edge="1" source="cfn-lambda" target="aurora">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="842" y="303" />
+              <mxPoint x="1322" y="303" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="bookstore-aurora-app" name="Linux .NET 10 on Aurora">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1520" pageHeight="800" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Bob’s Used Bookstore on Linux with Aurora PostgreSQL&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=33;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="36" y="24" width="1448" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="The .NET 10 app runs on a dedicated Linux host and uses EF Core and Npgsql to connect to Aurora." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#466076;fontSize=17;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="38" y="78" width="1444" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="region" value="AWS Region · Ohio (us-east-2)" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#416F82;fillColor=#FFFFFF;fontColor=#416F82;dashed=1;align=left;verticalAlign=top;spacingLeft=37;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="302" y="122" width="1180" height="608" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc" value="Amazon VPC · 10.172.0.0/24" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#7343CB;fillColor=#FCFAFF;fontColor=#7343CB;dashed=0;align=left;verticalAlign=top;spacingLeft=76;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="region" vertex="1">
+          <mxGeometry x="22" y="142" width="1136" height="442" as="geometry" />
+        </mxCell>
+        <mxCell id="az-a" value="Application Availability Zone" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_availability_zone;strokeColor=#617C90;fillColor=none;fontColor=#617C90;dashed=1;align=left;verticalAlign=top;spacingLeft=78;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="vpc" vertex="1">
+          <mxGeometry x="22" y="44" width="1092" height="238" as="geometry" />
+        </mxCell>
+        <mxCell id="az-b" value="Second Availability Zone" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_availability_zone;strokeColor=#617C90;fillColor=none;fontColor=#617C90;dashed=1;align=left;verticalAlign=top;spacingLeft=78;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="vpc" vertex="1">
+          <mxGeometry x="22" y="295" width="1092" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="app-subnet" value="Private application subnet · 10.172.0.64/26" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_subnet;strokeColor=#107566;fillColor=#EFF8F6;fontColor=#107566;dashed=0;align=left;verticalAlign=top;spacingLeft=37;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="az-a" vertex="1">
+          <mxGeometry x="24" y="36" width="468" height="183" as="geometry" />
+        </mxCell>
+        <mxCell id="db-subnet-a" value="Isolated database subnet · 10.172.0.128/26" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_subnet;strokeColor=#7343CB;fillColor=#F8F5FF;fontColor=#7343CB;dashed=0;align=left;verticalAlign=top;spacingLeft=37;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="az-a" vertex="1">
+          <mxGeometry x="564" y="36" width="506" height="183" as="geometry" />
+        </mxCell>
+        <mxCell id="public-subnet" value="Public egress subnet · 10.172.0.0/26" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_subnet;strokeColor=#248814;fillColor=#F2F8F0;fontColor=#248814;dashed=0;align=left;verticalAlign=top;spacingLeft=37;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="az-b" vertex="1">
+          <mxGeometry x="24" y="28" width="468" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="db-subnet-b" value="Isolated database subnet · 10.172.0.192/26" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_subnet;strokeColor=#7343CB;fillColor=#F8F5FF;fontColor=#7343CB;dashed=0;align=left;verticalAlign=top;spacingLeft=37;spacingTop=5;fontSize=15;fontStyle=1;html=1;whiteSpace=wrap;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" parent="az-b" vertex="1">
+          <mxGeometry x="564" y="28" width="506" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="db-subnet-b-note" value="Subnet group member" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#466076;fontSize=14;fontFamily=Helvetica;" parent="db-subnet-b" vertex="1">
+          <mxGeometry x="48" y="38" width="420" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="ssm" value="" style="rounded=1;arcSize=10;html=1;fillColor=#F3F8FB;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="region" vertex="1">
+          <mxGeometry x="33" y="42" width="250" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="ssm-icon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.systems_manager;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#DD344C;strokeColor=none;" parent="ssm" vertex="1">
+          <mxGeometry x="14" y="20" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ssm-text" value="&lt;b&gt;AWS Systems Manager&lt;/b&gt;&lt;br&gt;Session Manager tunnel&lt;br&gt;Install association" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="ssm" vertex="1">
+          <mxGeometry x="65" y="5" width="176" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="" style="rounded=1;arcSize=10;html=1;fillColor=#F3F8FB;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="region" vertex="1">
+          <mxGeometry x="300" y="42" width="230" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-icon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#7AA116;strokeColor=none;" parent="s3" vertex="1">
+          <mxGeometry x="14" y="20" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-text" value="&lt;b&gt;Private Amazon S3 bucket&lt;/b&gt;&lt;br&gt;Linux bundle&lt;br&gt;SHA-256 verified" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="s3" vertex="1">
+          <mxGeometry x="65" y="5" width="156" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="cfn-lambda" value="" style="rounded=1;arcSize=10;html=1;fillColor=#FFF8F0;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="region" vertex="1">
+          <mxGeometry x="545" y="42" width="300" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="cfn-lambda-icon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#ED7100;strokeColor=none;" parent="cfn-lambda" vertex="1">
+          <mxGeometry x="14" y="20" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="cfn-lambda-text" value="&lt;b&gt;CloudFormation · bookstore-net10-aurora-app&lt;/b&gt;&lt;br&gt;Lambda custom resource creates&lt;br&gt;the bookstore_app login" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="cfn-lambda" vertex="1">
+          <mxGeometry x="65" y="5" width="226" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="secret" value="" style="rounded=1;arcSize=10;html=1;fillColor=#FCF7F8;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="region" vertex="1">
+          <mxGeometry x="860" y="42" width="282" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="secret-icon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.secrets_manager;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#DD344C;strokeColor=none;" parent="secret" vertex="1">
+          <mxGeometry x="14" y="20" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="secret-text" value="&lt;b&gt;AWS Secrets Manager&lt;/b&gt;&lt;br&gt;RDS admin secret (Lambda)&lt;br&gt;App login secret (Linux host)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="secret" vertex="1">
+          <mxGeometry x="65" y="5" width="208" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop" value="" style="rounded=1;arcSize=10;html=1;fillColor=#F7FAFC;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="36" y="349" width="228" height="117" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop-icon" value="" style="shape=mxgraph.aws4.client;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#232F3E;strokeColor=none;" parent="laptop" vertex="1">
+          <mxGeometry x="14" y="39" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop-text" value="&lt;b&gt;Operator laptop&lt;/b&gt;&lt;br&gt;AWS CLI + Session Manager&lt;br&gt;http://localhost:8083" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="laptop" vertex="1">
+          <mxGeometry x="65" y="5" width="154" height="107" as="geometry" />
+        </mxCell>
+        <mxCell id="linux" value="" style="rounded=1;arcSize=10;html=1;fillColor=#FFFFFF;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="app-subnet" vertex="1">
+          <mxGeometry x="21" y="50" width="425" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="linux-icon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#ED7100;strokeColor=none;" parent="linux" vertex="1">
+          <mxGeometry x="14" y="31" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="linux-text" value="&lt;b&gt;Amazon EC2 · Amazon Linux 2023&lt;/b&gt;&lt;br&gt;Bookstore .NET 10 · Kestrel under systemd&lt;br&gt;EF Core 10 + Npgsql · login bookstore_app&lt;br&gt;IMDSv2 · encrypted gp3 · loopback 8081" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="linux" vertex="1">
+          <mxGeometry x="65" y="5" width="351" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="aurora" value="" style="rounded=1;arcSize=10;html=1;fillColor=#FFFFFF;strokeColor=#CBD9E3;container=1;collapsible=0;recursiveResize=0;" parent="db-subnet-a" vertex="1">
+          <mxGeometry x="25" y="41" width="455" height="109" as="geometry" />
+        </mxCell>
+        <mxCell id="aurora-icon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.aurora;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#C925D1;strokeColor=none;" parent="aurora" vertex="1">
+          <mxGeometry x="14" y="35" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="aurora-text" value="&lt;b&gt;Amazon Aurora PostgreSQL 16&lt;/b&gt;&lt;br&gt;Existing bookstore-aurora stack&lt;br&gt;bookstore / bob_book_store_dbo · 5 procedures&lt;br&gt;Private endpoint · TLS required" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="aurora" vertex="1">
+          <mxGeometry x="65" y="5" width="381" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="nat" value="" style="shape=mxgraph.aws4.nat_gateway;html=1;aspect=fixed;outlineConnect=0;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;" parent="public-subnet" vertex="1">
+          <mxGeometry x="43" y="22" width="43" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="nat-text" value="&lt;b&gt;NAT gateway&lt;/b&gt;&lt;br&gt;Outbound HTTPS: RDS CA bundle, dnf" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#232F3E;fontSize=13;fontFamily=Helvetica;" parent="public-subnet" vertex="1">
+          <mxGeometry x="100" y="22" width="350" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="tls-label" value="&lt;b&gt;TLS 5432&lt;/b&gt;&lt;br&gt;VerifyFull" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#107566;fontSize=12;fontFamily=Helvetica;" parent="az-a" vertex="1">
+          <mxGeometry x="491" y="84" width="97" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="foot" value="The Aurora security group allows TCP 5432 from the new app security group. The app login has DML on the schema tables and EXECUTE on the five procedures; it cannot create or alter objects." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;spacing=0;fontColor=#466076;fontSize=13;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry x="338" y="743" width="1090" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop-ssm" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#176487;dashed=1;endArrow=block;endFill=1;exitX=1;exitY=0.48;entryX=0;entryY=0.5;" edge="1" source="laptop" target="ssm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="283" y="405" />
+              <mxPoint x="283" y="203" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ssm-linux" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#176487;dashed=1;endArrow=block;endFill=1;exitX=0.35;exitY=1;entryX=0.075;entryY=0;" edge="1" source="ssm" target="linux">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s3-linux" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#176487;dashed=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.767;entryY=0;" edge="1" source="s3" target="linux">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="secret-linux" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#176487;dashed=1;endArrow=block;endFill=1;exitX=0.1;exitY=1;entryX=0.539;entryY=0;" edge="1" source="secret" target="linux">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1190" y="253" />
+              <mxPoint x="620" y="253" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lambda-aurora" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#176487;dashed=1;endArrow=block;endFill=1;exitX=0.65;exitY=1;entryX=0.235;entryY=0;" edge="1" source="cfn-lambda" target="aurora">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="linux-aurora" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#107566;dashed=0;endArrow=block;endFill=1;exitX=1;exitY=0.39;entryX=0;entryY=0.435;" edge="1" source="linux" target="aurora">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="linux-nat" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#617C90;dashed=0;endArrow=block;endFill=1;exitX=0.1;exitY=1;entryX=0.5;entryY=0;" edge="1" source="linux" target="nat">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="bookstore-net10" name="Windows IIS variant">
     <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1660" pageHeight="1000" background="#FFFFFF" math="0" shadow="0">
       <root>
         <mxCell id="0" />

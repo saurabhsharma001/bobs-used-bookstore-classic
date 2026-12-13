@@ -27,6 +27,10 @@ The [Linux CloudFormation deployment](deploy/net10/linux/README.md) runs the .NE
 
 The [Aurora PostgreSQL companion stack](deploy/aurora/README.md) provisions a private `bookstore` database and applies the AWS Transform schema. The deployment guide shows how to open a TLS-verified Session Manager tunnel and check the schema before deploying the PostgreSQL version of the .NET 10 app.
 
+## Step 3: Run the .NET 10 app against Aurora
+
+The [Kiro-converted app](app-net10-aurora/README.md) uses EF Core and Npgsql. Its [Linux CloudFormation deployment](deploy/net10/aurora/README.md) runs on a separate private EC2 instance and uses a dedicated Aurora login with TLS certificate verification. The [Draw.io architecture](deploy/net10/bookstore-architecture.drawio) shows both database paths.
+
 ## Prerequisites
 To run and debug the application locally you need the following:
 * A Windows-based development environment

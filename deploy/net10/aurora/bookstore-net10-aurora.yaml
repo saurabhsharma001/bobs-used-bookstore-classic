@@ -1,0 +1,211 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Private Linux .NET 10 bookstore connected to the existing Aurora PostgreSQL cluster
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+  SubnetId:
+    Type: AWS::EC2::Subnet::Id
+    Description: Private application subnet of the Classic stack
+  AuroraSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+  AuroraClusterArn:
+    Type: String
+  AuroraEndpoint:
+    Type: String
+  AuroraMasterSecretArn:
+    Type: String
+  DatabaseName:
+    Type: String
+    Default: bookstore
+  AppLoginName:
+    Type: String
+    Default: bookstore_app
+    AllowedPattern: '[a-z][a-z0-9_]{2,30}'
+  ArtifactBucket:
+    Type: String
+    AllowedPattern: '[a-z0-9][a-z0-9-]{1,61}[a-z0-9]'
+  ArtifactSha256:
+    Type: String
+    AllowedPattern: '[a-f0-9]{64}'
+  LinuxAmi:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+Resources:
+  AppSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Bookstore Aurora app with outbound HTTPS and PostgreSQL
+      VpcId: !Ref VpcId
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 5432
+          ToPort: 5432
+          DestinationSecurityGroupId: !Ref AuroraSecurityGroupId
+  AuroraIngress:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !Ref AuroraSecurityGroupId
+      Description: PostgreSQL from the Aurora bookstore app
+      IpProtocol: tcp
+      FromPort: 5432
+      ToPort: 5432
+      SourceSecurityGroupId: !Ref AppSecurityGroup
+  AppLoginSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Description: Password of the dedicated PostgreSQL login for the Aurora bookstore app
+      GenerateSecretString:
+        PasswordLength: 48
+        ExcludePunctuation: true
+  DatabaseSetupLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-database-setup'
+      RetentionInDays: 14
+  DatabaseSetupRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: CreateBookstoreAppLogin
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: rds-data:ExecuteStatement
+                Resource: !Ref AuroraClusterArn
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: [!Ref AuroraMasterSecretArn, !Ref AppLoginSecret]
+              - Effect: Allow
+                Action: ['logs:CreateLogStream', 'logs:PutLogEvents']
+                Resource: !GetAtt DatabaseSetupLogs.Arn
+  DatabaseSetupFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Role: !GetAtt DatabaseSetupRole.Arn
+      Runtime: python3.13
+      Handler: index.handler
+      Timeout: 200
+      LoggingConfig:
+        LogGroup: !Ref DatabaseSetupLogs
+      Code:
+        ZipFile: |
+          # EMBED_DATABASE_SETUP
+  DatabaseSetup:
+    Type: Custom::BookstoreAppLogin
+    Properties:
+      ServiceToken: !GetAtt DatabaseSetupFunction.Arn
+      ServiceTimeout: 260
+      ClusterArn: !Ref AuroraClusterArn
+      MasterSecretArn: !Ref AuroraMasterSecretArn
+      AppSecretArn: !Ref AppLoginSecret
+      DatabaseName: !Ref DatabaseName
+      LoginName: !Ref AppLoginName
+  LinuxRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: ec2.amazonaws.com}
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore
+      Policies:
+        - PolicyName: ReadBookstoreDeployment
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub arn:${AWS::Partition}:s3:::${ArtifactBucket}/net10-aurora/${ArtifactSha256}.tar.gz
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Ref AppLoginSecret
+  LinuxProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref LinuxRole]
+  LinuxHost:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref LinuxAmi
+      InstanceType: t3.small
+      IamInstanceProfile: !Ref LinuxProfile
+      MetadataOptions:
+        HttpTokens: required
+      NetworkInterfaces:
+        - DeviceIndex: '0'
+          AssociatePublicIpAddress: false
+          GroupSet: [!Ref AppSecurityGroup]
+          SubnetId: !Ref SubnetId
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            Encrypted: true
+            DeleteOnTermination: true
+            VolumeSize: 16
+            VolumeType: gp3
+      Tags:
+        - Key: Name
+          Value: !Ref AWS::StackName
+  AppInstallDocument:
+    Type: AWS::SSM::Document
+    Properties:
+      DocumentType: Command
+      DocumentFormat: YAML
+      UpdateMethod: NewVersion
+      Content:
+        schemaVersion: '2.2'
+        parameters:
+          artifactSha256:
+            type: String
+            allowedPattern: '[a-f0-9]{64}'
+            interpolationType: ENV_VAR
+        mainSteps:
+          - action: aws:runShellScript
+            name: installBookstore
+            inputs:
+              timeoutSeconds: '900'
+              runCommand:
+                - !Sub |
+                    export AWS_REGION='${AWS::Region}'
+                    export BOOKSTORE_BUCKET='${ArtifactBucket}'
+                    export BOOKSTORE_SECRET='${AppLoginSecret}'
+                    export AURORA_HOST='${AuroraEndpoint}'
+                    export AURORA_DATABASE='${DatabaseName}'
+                    export AURORA_LOGIN='${AppLoginName}'
+                - |
+                  # EMBED_LINUX
+  AppInstall:
+    Type: AWS::SSM::Association
+    DependsOn: [DatabaseSetup, AuroraIngress]
+    Properties:
+      Name: !Ref AppInstallDocument
+      DocumentVersion: '$LATEST'
+      WaitForSuccessTimeoutSeconds: 1000
+      Parameters:
+        artifactSha256: [!Ref ArtifactSha256]
+      Targets:
+        - Key: InstanceIds
+          Values: [!Ref LinuxHost]
+Outputs:
+  InstanceId:
+    Value: !Ref LinuxHost
+  AppPort:
+    Value: '8081'
+  DatabaseName:
+    Value: !Ref DatabaseName
+  AppLoginName:
+    Value: !Ref AppLoginName
